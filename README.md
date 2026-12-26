@@ -35,6 +35,7 @@ El [diseño de workflows dinámicos](docs/workflows.md) describe cómo sustituir
 5. [Evaluación del harness](docs/evaluation.md)
 6. [Hoja de ruta con 24 especificaciones](specs/README.md)
 7. [Configuración de ejemplo](examples/project.yaml) e [historial de decisiones](docs/decisions.md)
+8. [Análisis integral del proyecto y decisiones pendientes](docs/analisis-proyecto.md)
 
 Para continuar el desarrollo desde otro asistente, lee [AGENTS.md](AGENTS.md). La [constitución](constitution.md) define las reglas comunes.
 
