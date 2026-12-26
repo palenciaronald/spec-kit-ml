@@ -14,7 +14,7 @@ El harness parte de una decisión que alguien necesita tomar. Investiga si ML ap
 3. [Catálogo de agentes, skills y perfiles](docs/catalog.md)
 4. [Perfil de prueba técnica y caso de referencia](docs/technical-assessment.md)
 5. [Evaluación del harness](docs/evaluation.md)
-6. [Hoja de ruta con 23 especificaciones](specs/README.md)
+6. [Hoja de ruta con 24 especificaciones](specs/README.md)
 7. [Configuración de ejemplo](examples/project.yaml) e [historial de decisiones](docs/decisions.md)
 
 Para continuar el desarrollo desde otro asistente, lee [AGENTS.md](AGENTS.md). La [constitución](constitution.md) define las reglas comunes.
@@ -36,3 +36,7 @@ specml deliver
 ```
 
 Una sesión podría empezar con «Usa este harness para desarrollar la prueba. Lee el enunciado, identifica las restricciones y entregables, examina los datos y propón varias estrategias antes de entrenar». El perfil determina prioridades y permisos. El diagnóstico determina los métodos.
+
+## Entornos de ejecución
+
+[Databricks](specs/024-databricks/spec.md) es el primer adaptador remoto propuesto. El modo local se mantiene independiente.

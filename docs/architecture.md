@@ -50,3 +50,7 @@ Evaluar Python, uv, Typer, Pydantic, SQLite, Pandera, scikit-learn, Optuna, MLfl
 Los comandos propuestos de specml y sus equivalentes /ml.* cubren init, discover, frame, assess, profile, contract, reason, propose, specify, plan, design, baseline, experiment, compare, evaluate, audit, review, package, promote, deploy, monitor, retrain, report, deliver, resume y run. run respeta los mismos controles de cada paso.
 
 L0 recomienda. L1 produce especificaciones y código. L2 ejecuta pruebas locales. L3 itera dentro del presupuesto. L4 opera destinos autorizados con aprobaciones. El motor comprueba permisos y aislamiento antes de ejecutar herramientas.
+
+## Adaptadores de ejecución
+
+El motor conserva decisiones, permisos y presupuesto. El adaptador resuelve datos, prepara tareas y devuelve evidencia. El [adaptador de Databricks](../specs/024-databricks/spec.md) usará Lakeflow Jobs, MLflow y Unity Catalog. Cada tarea tendrá un único orquestador operativo para evitar ejecuciones duplicadas entre Airflow y Databricks.

@@ -38,3 +38,4 @@ Combinar 001–003, 007–009, 011–012, 015, 017, 019 y 021 en un caso sintét
 - [021 · Evaluación del harness](021-harness-evaluation/spec.md) — Construir benchmarks sintéticos y fallos inyectados.
 - [022 · Mejora continua](022-continuous-improvement/spec.md) — Convertir retrospectivas en propuestas versionadas y aisladas.
 - [023 · Distribución](023-distribution/spec.md) — Empaquetar CLI, adaptadores, ejemplos y grupos opcionales.
+- [024 · Databricks](024-databricks/spec.md) — Ejecutar y gobernar proyectos en Databricks mediante un adaptador opcional.
