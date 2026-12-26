@@ -1,0 +1,37 @@
+# Contrato ilustrativo para un proyecto consumidor con datos sintéticos.
+project:
+  name: ordinal-housing-demo
+  profile: technical-assessment
+  language: es
+inputs:
+  requirements: docs/enunciado/
+  datasets: data/raw/
+discovery:
+  generate_alternatives: true
+  assess_ml_feasibility: true
+learning:
+  paradigms: [supervised, unsupervised, semi_supervised, self_supervised]
+  model_families: [statistical, tree_based, boosting, neural_networks, pretrained_models]
+  ensembles: [voting, stacking, blending, cascading]
+experimentation:
+  strategy: adaptive
+  max_experiments: 30
+  max_runtime_minutes: 180
+  early_stopping: true
+resources:
+  device: auto
+  cloud_execution: false
+validation:
+  leakage_audit: required
+  independent_review: required
+  reproducibility: required
+  test_access: restricted
+tracking:
+  provider: mlflow
+deliverables: [source_code, notebooks, readme, technical_report, presentation, architecture_diagram, defense_preparation]
+autonomy:
+  exploration: autonomous
+  experimentation: autonomous
+  installation: approval
+  deployment: approval
+  external_publication: approval
