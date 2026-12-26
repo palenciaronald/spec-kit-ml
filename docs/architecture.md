@@ -1,5 +1,91 @@
 # Arquitectura propuesta
 
+## Arquitectura completa del harness
+
+El ciclo de experimentación conecta la decisión de negocio con la evidencia. El arquitecto propone rutas. El motor determina cuáles son ejecutables, conserva el historial de cada intento y devuelve los resultados al diseñador experimental. Un proyecto puede terminar con un modelo, una regla, una solicitud de mejores datos o una decisión fundamentada de detenerse.
+
+```mermaid
+flowchart TB
+    U[Usuario y responsable de la decisión] --> A
+    subgraph A[1. Interacción y especificación]
+      A1[Spec Kit] --> A2[Perfil, requisitos y restricciones]
+      A2 --> A3[Criterios de aceptación]
+    end
+    A --> B
+    subgraph B[2. Razonamiento y diseño]
+      B1[Descubrimiento del problema] --> B2[Diagnóstico de datos]
+      B2 --> B3[Alternativas e hipótesis]
+    end
+    B --> C
+    subgraph C[3. Orquestación]
+      C1[Selección de agentes y skills] --> C2[Grafo de tareas]
+      C3[Estado, permisos y presupuesto] --> C2
+    end
+    C --> D
+    subgraph D[4. Capacidades ML combinables]
+      D1[Supervisado y no supervisado]
+      D2[Semi y autosupervisado]
+      D3[Redes, transferencia y refuerzo]
+      D4[Estadística, optimización y ensambles]
+    end
+    D --> E
+    subgraph E[5. Ciclo experimental]
+      E1[Protocolo y baseline] --> E2[Ejecución y registro]
+      E2 --> E3[Comparación y análisis de errores]
+      E3 -->|Nueva hipótesis compatible| E1
+    end
+    E --> F
+    subgraph F[6. Validación y gobierno]
+      F1[Revisión científica y de negocio] --> F2[Controles y aprobación]
+    end
+    F -->|Cambia la pregunta| B
+    F -->|Candidato aprobado| G
+    subgraph G[7. Ciclo operativo]
+      G1[Empaquetado y despliegue] --> G2[Monitoreo y recuperación]
+      G2 --> G3[Retiro]
+    end
+    G2 -->|Investigar degradación| B
+```
+
+### Qué se conserva al cruzar cada capa
+
+| Transición | Evidencia entregada | Qué puede impedir avanzar |
+|---|---|---|
+| Especificación → diseño | Decisión, plazo, obligaciones y permisos | Se desconoce quién actuará o cuándo |
+| Diseño → orquestación | [Diagnóstico y alternativas](vision.md), hipótesis y condiciones | Datos incompatibles con la decisión |
+| Orquestación → capacidades | [Grafo versionado](workflows.md), contratos, cuotas y [roles](catalog.md) | Dependencia ausente, acceso denegado o presupuesto insuficiente |
+| Capacidades → experimentación | Candidatos, transformaciones y protocolo reproducible | Acceso indebido a etiquetas o folds incompatibles |
+| Experimentación → revisión | [Resultados, descartes e incertidumbre](experimentation.md) | Resultados incomparables o ausencia de evidencia |
+| Revisión → operación | Versión, aprobación, destino y recuperación | La versión aprobada cambió |
+| Operación → diseño | Lotes, alertas, etiquetas tardías y cambios de contexto | Una alerta sin diagnóstico requiere investigación |
+
+### Una solución vista desde tres decisiones independientes
+
+1. **Cómo abordar el problema.** Descubrir si conviene predecir, segmentar, aprender representaciones, optimizar una acción o conseguir más información.
+2. **Cómo ejecutarlo.** Seleccionar agentes, skills y un entorno local o remoto. El adaptador traduce las tareas al entorno y devuelve evidencia comparable.
+3. **Para quién se entrega.** El perfil de prueba técnica prioriza el enunciado y la sustentación. Investigación exige más detalle experimental. Producción añade operación, recuperación y responsables.
+
+Ejemplo: una investigación local puede descubrir que un modelo ordinal basta. Una prueba técnica reutiliza el protocolo para generar un notebook y explicar la elección. Un despliegue en Databricks añade verificación de paridad, permisos y monitoreo. Cambiar de perfil obliga a revisar los requisitos afectados antes de reutilizar evidencia.
+
+### Controles transversales
+
+```mermaid
+flowchart LR
+    S[Constitución y spec activa] --> O[Orquestador]
+    O --> A[Agentes y skills]
+    A --> X[Ejecución aislada]
+    X --> R[Artefactos y métricas]
+    R --> Q[Validaciones independientes]
+    Q -->|GO| P[Siguiente fase]
+    Q -->|REVISAR| O
+    Q -->|NO-GO| H[Bloqueo y revisión humana]
+    O <--> M[Memoria de proyecto y ejecución]
+    R --> M
+    M --> Q
+```
+
+Las restricciones se aplican en el punto de ejecución. Por ejemplo, el investigador recibe una vista de desarrollo y el evaluador final obtiene acceso limitado al conjunto reservado. El registro de exposición sobrevive a cambios de sesión y subdivisiones del dataset.
+
 ## Separación de responsabilidades
 
 - **Spec Kit ML** usa un preset para constitución y plantillas, una extensión para comandos y workflows para procesos compartidos. Evaluar distribución como bundle. Referencias de diseño [Spec Kit](https://github.github.com/spec-kit/index.html), [presets](https://github.com/github/spec-kit/blob/main/docs/presets/overview.md) y [discusión de ML](https://github.com/github/spec-kit/issues/528).

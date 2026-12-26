@@ -7,6 +7,25 @@ El harness parte de una decisión que alguien necesita tomar. Investiga si ML ap
 
 **Estado inicial · Diseño y especificaciones.** El repositorio aún no incluye una CLI instalable, agentes ejecutables ni integración con GitHub Spec Kit. El alcance incluye desde el inicio aprendizaje supervisado, no supervisado, semi y autosupervisado, deep learning y soluciones híbridas. Cada capacidad tendrá pruebas independientes.
 
+## Cómo funciona el harness
+
+El [ciclo de experimentación](docs/experimentation.md) es el centro del diseño. Cada vuelta debe explicar qué se aprendió, qué cambia y por qué vale la pena continuar o detenerse.
+
+```mermaid
+flowchart LR
+    A[Diagnóstico] --> B[Alternativas]
+    B --> C[Grafo dinámico]
+    C --> D[Experimentos]
+    D --> E[Análisis de errores]
+    E -->|Cambiar o combinar modelos| C
+    E -->|Reformular problema| A
+    E -->|Candidato listo| F[Revisión independiente]
+    F --> G[Operación y monitoreo]
+    G -->|Nueva evidencia| A
+```
+
+El [diseño de workflows dinámicos](docs/workflows.md) describe cómo sustituir modelos, combinar señales y decidir qué resultados siguen vigentes.
+
 ## Guía de lectura
 
 1. [Visión, razonamiento y ejemplos](docs/vision.md)
