@@ -1,13 +1,13 @@
 # 006 · Skills
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Descubrir habilidades por contrato y validar entradas y salidas.
+Discover skills by contract and validate their inputs and outputs.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Una skill con salida incompleta queda bloqueada antes de consumir su resultado.
+The harness blocks incomplete skill output before any downstream step consumes it.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

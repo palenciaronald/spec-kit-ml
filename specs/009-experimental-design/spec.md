@@ -1,13 +1,17 @@
-# 009 · Diseño experimental
+# 009 · Experimental design
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Fijar hipótesis, folds, métricas, presupuesto y parada.
+Specify hypotheses, folds, metrics, budget, and stopping rules.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Una partición temporal inválida se rechaza y un test subdividido hereda su exposición.
+Reject an invalid temporal split and preserve the exposure history of a test set when it is subdivided.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
+
+**MVP · experiment-design** — [ml-experiment-designer](../../agents/roles.json) · [Skill](../../skills/experiment-design/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)
+
+**MVP · cross-validation** — [ml-supervised-learning](../../agents/roles.json) · [Skill](../../skills/cross-validation/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)

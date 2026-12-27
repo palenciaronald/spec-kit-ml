@@ -1,13 +1,13 @@
-# 023 · Distribución
+# 023 · Distribution
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Empaquetar CLI, adaptadores, ejemplos y grupos opcionales.
+Package the CLI, adapters, examples, and optional dependency groups.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Un entorno limpio inicializa un proyecto y ejecuta una prueba mínima sin dependencias de GPU.
+A clean environment can initialize a project and run a smoke test without GPU dependencies.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

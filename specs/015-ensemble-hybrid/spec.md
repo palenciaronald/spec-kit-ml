@@ -1,13 +1,15 @@
-# 015 · Ensambles e híbridos
+# 015 · Ensembles and hybrids
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Combinar señales y analizar complementariedad de errores.
+Combine signals and analyze whether models make complementary errors.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-El metamodelo solo recibe predicciones fuera de fold de entrenamiento y compara costo con el mejor candidato individual.
+Train the meta-model exclusively on out-of-fold predictions from the training set and compare the ensemble's cost with that of the best individual candidate.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
+
+**MVP · ensemble-design** — [ml-ensemble-engineer](../../agents/roles.json) · [Skill](../../skills/ensemble-design/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)

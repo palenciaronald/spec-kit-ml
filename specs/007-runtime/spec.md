@@ -1,13 +1,15 @@
-# 007 · Motor de ejecución
+# 007 · Runtime
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Persistir grafo, eventos, permisos, cuotas y reintentos.
+Persist the execution graph, events, permissions, quotas, and retries.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Tras interrumpir dos ramas se reanudan solo las pendientes sin duplicar efectos externos.
+After an interruption affecting two branches, resume only pending work without duplicating external effects.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Implementation plan](plan.md) · [Tasks](tasks.md)
+
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

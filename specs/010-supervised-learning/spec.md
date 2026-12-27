@@ -1,13 +1,15 @@
-# 010 · Supervisado
+# 010 · Supervised learning
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Comparar baselines y candidatos de clasificación, regresión y ranking.
+Compare baselines and candidates for classification, regression, and ranking.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Se conservan folds comunes y se evalúan errores ordinales por distancia.
+Use shared folds and evaluate ordinal errors by the distance between predicted and observed classes.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
+
+**MVP · supervised-pipeline** — [ml-supervised-learning](../../agents/roles.json) · [Skill](../../skills/supervised-pipeline/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)

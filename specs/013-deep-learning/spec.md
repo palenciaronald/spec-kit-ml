@@ -1,13 +1,17 @@
 # 013 · Deep learning
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Evaluar redes desde cero y transferencia según modalidad y recursos.
+Assess training from scratch and transfer learning against the available resources and data modality.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-En ausencia de GPU el plan estima una alternativa viable o documenta el bloqueo.
+When no GPU is available, the plan estimates the resources for a viable alternative or documents the blocker.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
+
+**MVP · deep-learning-pipeline** — [ml-deep-learning](../../agents/roles.json) · [Skill](../../skills/deep-learning-pipeline/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)
+
+**MVP · neural-model-evaluation** — [ml-deep-learning](../../agents/roles.json) · [Skill](../../skills/neural-model-evaluation/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)

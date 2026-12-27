@@ -1,0 +1,19 @@
+schema_version: "1.0"
+workflow:
+  id: ml-demo
+  name: Synthetic ML verification
+  version: "0.3.0"
+  author: Spec Kit ML contributors
+  description: Check the active delivery, verify contracts and run the offline fixtures.
+requires:
+  speckit_version: ">=1.4.7"
+steps:
+  - id: prerequisites
+    type: shell
+    run: bash .specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks
+  - id: verify
+    type: shell
+    run: uv run --locked pytest -q
+  - id: experiment
+    type: shell
+    run: uv run --locked specml mvp --output .runs/mvp

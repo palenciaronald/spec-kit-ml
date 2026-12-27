@@ -1,10 +1,10 @@
-# Contrato ilustrativo para un proyecto consumidor con datos sintéticos.
+# Example contract for a downstream project using synthetic data.
 project:
   name: ordinal-housing-demo
   profile: technical-assessment
-  language: es
+  language: en
 inputs:
-  requirements: docs/enunciado/
+  requirements: docs/requirements/
   datasets: data/raw/
 discovery:
   generate_alternatives: true

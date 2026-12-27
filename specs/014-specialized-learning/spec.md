@@ -1,13 +1,13 @@
-# 014 · Tareas especializadas
+# 014 · Specialized tasks
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Diseñar adaptadores para series, grafos, recomendación, optimización y refuerzo.
+Design adapters for time series, graphs, recommendation, optimization, and reinforcement learning.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Cada adaptador incluye un caso verificable con su protocolo temporal, relacional, de ranking, factibilidad o episodios.
+Each adapter includes a verifiable case using the appropriate temporal, relational, ranking, feasibility, or episodic protocol.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

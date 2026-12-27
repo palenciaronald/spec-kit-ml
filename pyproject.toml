@@ -1,0 +1,18 @@
+[project]
+name = "spec-kit-ml"
+version = "0.1.0a1"
+requires-python = ">=3.11"
+dependencies = ["scikit-learn>=1.5", "numpy>=1.26", "threadpoolctl>=3"]
+
+[project.scripts]
+specml = "specml.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.11", "pyyaml>=6"]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "specml"

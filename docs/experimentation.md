@@ -1,37 +1,37 @@
-# El ciclo de experimentación, corazón del harness
+# The experiment loop at the heart of the harness
 
-El objetivo de cada vuelta es resolver una incertidumbre que cambie una decisión. El resultado puede ser una mejora medible, una hipótesis descartada o una limitación de datos. Los tres resultados se registran para que otro agente pueda continuar sin repetir trabajo.
+Each iteration aims to resolve an uncertainty that affects a decision. It may yield a measurable improvement, a rejected hypothesis or a data limitation. Record all three outcomes so another agent can continue without repeating work.
 
 ```mermaid
 flowchart TD
-    A[Leer objetivos, baseline e intentos anteriores] --> B[Formular hipótesis falsable]
-    B --> C[Definir cambio, comparación y umbrales]
-    C --> D{¿Protocolo válido y cuota suficiente?}
-    D -->|Corregible| C
-    D -->|Sin recursos| Z[Cierre con límites y evidencia]
-    D -->|Sí| E[Ejecutar en desarrollo]
-    E --> F[Registrar parámetros efectivos, fallos y artefactos]
-    F --> G[Comparar contra baseline y mejor candidato]
-    G --> H[Analizar incertidumbre, errores y segmentos]
-    H --> I{¿Qué decisión permite la evidencia?}
-    I -->|Investigar otra hipótesis| B
-    I -->|Cambiar datos o tarea| J[Reabrir fase cero y versionar protocolo]
-    I -->|Sin mejora útil| Z
-    I -->|Objetivo alcanzado| K[Congelar candidato y política de decisión]
-    K --> L[Revisión independiente y evaluación final]
-    L --> M[Informe, dictamen y posible promoción]
+    A[Read objectives, baseline and prior attempts] --> B[Formulate a falsifiable hypothesis]
+    B --> C[Define change, comparison and thresholds]
+    C --> D{Valid protocol and sufficient quota?}
+    D -->|Correctable| C
+    D -->|No resources| Z[Close with limitations and evidence]
+    D -->|Yes| E[Run on development data]
+    E --> F[Record effective parameters, failures and artifacts]
+    F --> G[Compare against baseline and best candidate]
+    G --> H[Analyze uncertainty, errors and segments]
+    H --> I{Which decision does the evidence support?}
+    I -->|Investigate another hypothesis| B
+    I -->|Change data or task| J[Reopen phase zero and version protocol]
+    I -->|No useful improvement| Z
+    I -->|Target met| K[Freeze candidate and decision policy]
+    K --> L[Independent review and final evaluation]
+    L --> M[Report, verdict and possible promotion]
 ```
 
-## Una vuelta completa en el caso de precios
+## A full iteration for pricing
 
-El modelo confunde inmuebles de rangos distantes. La hipótesis es que atributos de ubicación disponibles al predecir reducen esos errores. El experimento conserva el estimador, los folds y la definición de costos del padre. Una búsqueda simultánea de hiperparámetros impediría atribuir la diferencia al cambio propuesto.
+The model confuses properties in distant price bands. The hypothesis is that location features available at prediction time reduce these errors. The experiment retains the parent's estimator, folds and cost definition. A simultaneous hyperparameter search would prevent attributing the difference to the proposed change.
 
 ```yaml
 experiment:
   project: ordinal-housing-demo
   id: EXP-007
   parent: EXP-004
-  hypothesis: Los atributos de ubicación reducen errores entre rangos distantes
+  hypothesis: Location features reduce errors between distant price bands
   changes: [add_location_features]
 dataset:
   version: v1.2
@@ -50,30 +50,30 @@ restrictions:
   allow_test_access: false
 ```
 
-Los números son ilustrativos. Los identificadores de experimento pertenecen a cada proyecto. El límite de intentos incluye fallos y el reloj detiene la búsqueda aunque queden intentos. Una repetición deliberada declara qué incertidumbre mide y con qué semillas.
+The numbers are illustrative. Experiment IDs are local to each project. Failed attempts count toward the trial limit and the clock stops the search even if trials remain. A deliberate repetition declares which uncertainty it measures and which seeds it uses.
 
-| Resultado hipotético frente al padre | Decisión |
+| Hypothetical result relative to parent | Decision |
 |---|---|
-| Kappa +0,016 y costo −2 % | Pasa los umbrales. Revisar estabilidad y segmentos antes de seleccionar |
-| Kappa +0,021 y costo +3 % | Rechazar bajo el protocolo vigente. Registrar qué decisiones elevaron el costo |
-| Kappa +0,004 y costo estable | Conservar al padre y documentar beneficio insuficiente |
-| Falta un fold o cambió la población | Marcar comparación inválida. Reparar y repetir lo afectado |
+| Kappa +0.016 and cost −2% | Passes thresholds. Review stability and segments before selection |
+| Kappa +0.021 and cost +3% | Reject under the current protocol. Record which decisions increased cost |
+| Kappa +0.004 and stable cost | Keep the parent and document insufficient benefit |
+| Missing fold or changed population | Mark comparison invalid. Repair and repeat affected work |
 
-## Reglas del motor
+## Engine rules
 
-1. **Proponer.** Buscar antecedentes por proyecto, versión de datos, particiones, código, configuración efectiva, semilla y protocolo. Identificar qué cambiará y qué permanecerá fijo.
-2. **Reservar.** Estimar cómputo, tiempo, tokens y costo. Descontar las reservas de otras ramas. Conservar margen para validación y entrega.
-3. **Ejecutar.** Ajustar transformaciones dentro de cada fold. Separar ajuste de hiperparámetros y medición de selección cuando corresponda, por ejemplo mediante validación anidada. Registrar fallos, cancelaciones y consumo real.
-4. **Comparar.** Usar la misma población, horizonte y unidad de análisis. Medir dispersión e incertidumbre respetando grupos y tiempo. Distinguir la métrica optimizada del impacto de la política que consume la predicción.
-5. **Explicar.** Descomponer errores por segmento y severidad. Considerar etiquetas deficientes, variables ausentes, inestabilidad y complementariedad antes de añadir complejidad.
-6. **Resolver.** Conservar, reemplazar, combinar, solicitar datos o cerrar. Registrar el motivo y la evidencia descartada. Aplicar las reglas de parada declaradas antes de experimentar.
+1. **Propose.** Look up prior work by project, data version, splits, code, effective configuration, seed and protocol. Identify what changes and what stays fixed.
+2. **Reserve.** Estimate compute, time, tokens and cost. Deduct other branches' reservations from the available budget. Leave room for validation and delivery.
+3. **Execute.** Fit transformations within each fold. Separate hyperparameter tuning from performance measurement for selection where appropriate, for example through nested validation. Record failures, cancellations and actual usage.
+4. **Compare.** Use the same population, horizon and unit of analysis. Measure dispersion and uncertainty while respecting groups and time. Distinguish the optimized metric from the impact of the policy that uses predictions.
+5. **Explain.** Break down errors by segment and severity. Consider poor labels, missing features, instability and complementarity before adding complexity.
+6. **Decide.** Keep, replace, combine, request data or close. Record the reason and discarded evidence. Apply the stopping rules agreed before experimentation.
 
-## Cuándo detenerse
+## When to stop
 
-Cerrar la búsqueda al alcanzar el objetivo acordado, agotar el presupuesto, superar la paciencia predefinida sin mejora material o encontrar un bloqueo metodológico. Distinguir «mejor observado» de «apto para promover». Si ninguna opción cumple, conservar la referencia y explicar qué información permitiría reabrir el caso.
+End the search on reaching the agreed target, exhausting the budget, exceeding predefined patience without material improvement or encountering a methodological blocker. Distinguish “best observed” from “eligible for promotion.” If no option qualifies, retain the baseline and explain which information would justify reopening the case.
 
-El test reservado se usa después de congelar modelo, calibración, umbral y política. Si sus resultados inspiran una nueva hipótesis, registrar la exposición y obtener evidencia independiente para la siguiente confirmación. Una revisión humana no restablece la independencia estadística.
+Use the held-out test set after freezing the model, calibration, threshold and policy. If results inspire another hypothesis, record exposure and obtain independent evidence for the next confirmation. Human review cannot restore statistical independence.
 
-## Memoria y recuperación
+## Memory and recovery
 
-Cada intento enlaza spec, padre, hipótesis, versión del grafo, datos, entorno, comando, estado, métricas por fold, artefactos, consumo y dictamen. Al reanudar, consultar primero el identificador de ejecución remota. Recuperar resultados finalizados, esperar tareas activas y reintentar únicamente operaciones seguras. El [grafo dinámico](workflows.md) determina qué evidencia sigue vigente.
+Each attempt links the spec, parent, hypothesis, graph version, data, environment, command, status, per-fold metrics, artifacts, usage and verdict. On resumption, check the remote execution ID first. Retrieve completed results, wait for active tasks and retry only safe operations. The [dynamic graph](workflows.md) determines which evidence remains valid.

@@ -1,13 +1,15 @@
-# 008 · Datos
+# 008 · Data intelligence
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Versionar fuentes y ejecutar EDA, contratos y auditoría de leakage.
+Version data sources, perform exploratory data analysis, enforce data contracts, and audit for leakage.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Se detectan duplicados entre folds y un proxy del objetivo sin modificar los originales.
+Detect duplicates across folds and a proxy for the target while preserving the original data.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
+
+**MVP · data-assessment** — [ml-data-understanding](../../agents/roles.json) · [Skill](../../skills/data-assessment/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)

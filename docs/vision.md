@@ -1,107 +1,107 @@
-# De un problema abierto a alternativas evaluables
+# From open questions to testable alternatives
 
-## Distinción fundamental para el diseño
+## A key design distinction
 
-«Supervisado», «deep learning» y «ensamble» responden preguntas distintas. El primero describe qué señal guía el aprendizaje, el segundo identifica una familia de técnicas y el tercero explica cómo se combinan predicciones. Un encoder puede aprender de texto sin etiquetas, afinarse con ejemplos etiquetados y aportar una señal a un ensamble con boosting.
+Supervised learning, deep learning and ensembles answer different questions. The first describes the signal guiding learning, the second identifies a family of techniques and the third describes how to combine predictions. An encoder can learn from unlabeled text, undergo fine-tuning on labeled examples and supply a signal to an ensemble that also uses boosting.
 
-El primer rol activo es el arquitecto de soluciones junto al responsable de formular el problema. Su entrega incluye una recomendación, alternativas, supuestos verificables y la evidencia que podría cambiar la elección. El usuario puede corregir la interpretación antes de consumir recursos de entrenamiento.
+The solution architect and problem framer start together. They deliver a recommendation, alternatives, testable assumptions and evidence that could change the choice. Users can correct the interpretation before spending training resources.
 
 ```mermaid
 flowchart TD
-    A[Problema abierto] --> B[Decisión, actor e instante de acción]
-    B --> C[Inventario de fuentes y etiquetas]
-    C --> D[Restricciones, presupuesto y recursos]
-    D --> E{¿Hay base para experimentar?}
-    E -->|Falta evidencia| F[Solicitar datos o aclaraciones]
+    A[Open problem] --> B[Decision, actor and time of action]
+    B --> C[Source and label inventory]
+    C --> D[Constraints, budget and resources]
+    D --> E{Enough evidence to experiment?}
+    E -->|Missing evidence| F[Request data or clarification]
     F --> C
-    E -->|Sí| G[Comparar rutas viables]
-    G --> H[Reglas, estadística y optimización]
-    G --> I[Supervisado]
-    G --> J[No supervisado]
-    G --> K[Semi y autosupervisado]
-    H --> L[Diseñar candidatos individuales e híbridos]
+    E -->|Yes| G[Compare viable approaches]
+    G --> H[Rules, statistics and optimization]
+    G --> I[Supervised]
+    G --> J[Unsupervised]
+    G --> K[Semi-supervised and self-supervised]
+    H --> L[Design individual and hybrid candidates]
     I --> L
     J --> L
     K --> L
-    L --> M[Evaluar redes, transferencia y otras familias]
-    M --> N[Portafolio priorizado y criterios de descarte]
-    N --> O[Plan experimental o cierre justificado]
+    L --> M[Assess networks, transfer and other families]
+    M --> N[Prioritized portfolio and rejection criteria]
+    N --> O[Experiment plan or justified decision to stop]
 ```
 
-### Preguntas que cambian la ruta
+### Questions that change the approach
 
-| Observación inicial | Decisión que orienta | Comprobación previa |
+| Initial observation | Decision it informs | Preliminary check |
 |---|---|---|
-| Hay etiquetas abundantes | Establecer referencia supervisada | Disponibilidad al predecir, representatividad y retraso |
-| Solo una fracción tiene etiqueta | Comparar supervisado, pseudoetiquetado y aprendizaje activo | Sesgo de revisión y validación en etiquetas reales |
-| Se buscan grupos sin etiquetas | Evaluar segmentación o representaciones | Estabilidad y acción diferente por grupo |
-| La pregunta es qué intervención funciona | Examinar diseño causal o experimento controlado | Tratamiento, resultado y comparabilidad |
-| Hay imágenes, audio o texto | Evaluar transferencia frente a referencias simples | Derechos de uso, señal, memoria y latencia |
-| Las acciones afectan observaciones futuras | Considerar políticas secuenciales y simulación | Entorno evaluable y límites de acción |
-| Una regla ya cumple el objetivo | Estimar valor incremental de experimentar | Costo total y riesgo de cambiarla |
+| Labels are plentiful | Establish a supervised baseline | Prediction-time availability, representativeness and delay |
+| Only a fraction have labels | Compare supervised learning, pseudo-labeling and active learning | Review bias and validation on real labels |
+| The goal is grouping without labels | Assess segmentation or representations | Stability and distinct action per group |
+| The question is which intervention works | Consider causal design or a controlled experiment | Treatment, outcome and comparability |
+| Images, audio or text are available | Compare transfer learning with simple baselines | Usage rights, signal, memory and latency |
+| Actions affect future observations | Consider sequential policies and simulation | Testable environment and action limits |
+| A rule already meets the objective | Estimate incremental value of experimentation | Total cost and risk of changing the rule |
 
-## Fase cero
+## Phase zero
 
-1. Identificar quién actúa, en qué momento, con qué información y qué resultado espera cambiar. Distinguir predicción, intervención causal, descripción y optimización.
-2. Inventariar fuentes, modalidades, unidades independientes, cobertura temporal, representatividad, faltantes, duplicados, etiquetas y mecanismo de selección. Registrar incógnitas y qué decisiones dependen de resolverlas.
-3. Medir disponibilidad de CPU, GPU, memoria, tiempo, presupuesto, latencia, explicabilidad, privacidad y permisos. Estimar si obtener mejores etiquetas aporta más que entrenar otro modelo.
-4. Proponer alternativas incluyendo el proceso vigente y métodos estadísticos. Para cada ruta registrar requisitos, evidencia a favor, riesgos, costo, criterio de descarte y siguiente experimento barato.
-5. Construir un grafo de hipótesis. Priorizar por valor de información, viabilidad y costo. Pedir aclaración cuando una decisión material carezca de soporte. Devolver una recomendación con alternativas descartadas y razones verificables.
+1. Identify who acts, when, with what information and which outcome they expect to change. Distinguish prediction, causal intervention, description and optimization.
+2. Inventory sources, modalities, independent units, temporal coverage, representativeness, missing values, duplicates, labels and selection mechanisms. Record unknowns and decisions that depend on resolving them.
+3. Assess CPU, GPU, memory, time, budget, latency, explainability, privacy and permissions. Estimate whether improving labels would yield more value than training another model.
+4. Include the current process and statistical methods among the alternatives. For each approach record requirements, supporting evidence, risks, cost, rejection criterion and the next inexpensive experiment.
+5. Build a hypothesis graph. Prioritize by information value, feasibility and cost. Request clarification when a material decision lacks support. Recommend a course of action and explain rejected alternatives with verifiable reasons.
 
-## Dimensiones combinables
+## Composable dimensions
 
-| Eje | Opciones |
+| Axis | Options |
 |---|---|
-| Objetivo | Describir, predecir, generar, decidir, optimizar |
-| Paradigma | Supervisado, no supervisado, semi y autosupervisado, refuerzo |
-| Modalidad | Tabla, texto, imagen, audio, tiempo, grafo, multimodal |
-| Tarea | Clasificación binaria, multiclase u ordinal, regresión, segmentación, anomalías, ranking, pronóstico, recomendación |
-| Familia | Estadística, probabilística, lineal, kernel, árboles, boosting, redes neuronales, modelos fundacionales |
-| Entrenamiento | Desde cero, transferencia, ajuste fino, pseudoetiquetas, aprendizaje activo |
-| Combinación | Voting, bagging, promedios ponderados, stacking, blending, cascadas, mezcla de expertos |
-| Operación | Offline, batch, streaming, tiempo real, edge |
+| Objective | Describe, predict, generate, decide, optimize |
+| Paradigm | Supervised, unsupervised, semi-supervised, self-supervised, reinforcement learning |
+| Modality | Tabular, text, image, audio, time, graph, multimodal |
+| Task | Binary, multiclass or ordinal classification, regression, segmentation, anomaly detection, ranking, forecasting, recommendation |
+| Family | Statistical, probabilistic, linear, kernel, trees, boosting, neural networks, foundation models |
+| Training | From scratch, transfer, fine-tuning, pseudo-labeling, active learning |
+| Combination | Voting, bagging, weighted averages, stacking, blending, cascades, mixture of experts |
+| Operations | Offline, batch, streaming, real time, edge |
 
-Deep learning cruza varios paradigmas. Evaluar tamaño efectivo de muestra, modalidad, señal, calidad de etiquetas, modelos preentrenados disponibles, autorizaciones y cómputo. Evitar umbrales universales por número de filas.
+Deep learning spans several paradigms. Assess effective sample size, modality, signal, label quality, available pretrained models, permissions and compute. Avoid universal row-count thresholds.
 
-## Ejemplo hipotético de fraude
+## Hypothetical fraud example
 
-Con dos millones de operaciones y 30 000 revisadas, la cobertura de etiquetas es 1,5 %. Investigar primero por qué fueron elegidas. Si las revisiones se concentraron en alertas previas, estimar el desempeño poblacional exige validación adicional. Las operaciones sin revisar conservan estado desconocido.
+Of two million transactions, 30,000 underwent review, giving 1.5% label coverage. First investigate why reviewers selected those transactions. If reviews focused on prior alerts, population-level performance estimates require additional validation. Unreviewed transactions retain unknown status.
 
-| Ruta | Hipótesis y condición |
+| Approach | Hypothesis and condition |
 |---|---|
-| Reglas, logística y boosting | Estimar pérdida esperada bajo la capacidad real de revisión |
-| Isolation Forest y autoencoder | Detectar patrones raros y estimar su utilidad en una muestra revisada |
-| Semisupervisado | Probar pseudoetiquetas solo en entrenamiento y comparar sobre etiquetas reales independientes |
-| Grafos | Exigir relaciones disponibles al momento de decidir |
-| Aprendizaje activo | Priorizar revisiones informativas y preservar una muestra independiente |
-| Stacking | Combinar señales si los errores son complementarios y la latencia lo permite |
+| Rules, logistic regression and boosting | Estimate expected loss given actual review capacity |
+| Isolation Forest and autoencoder | Detect rare patterns and estimate their utility on a reviewed sample |
+| Semi-supervised learning | Use pseudo-labels only in training and compare on independent real labels |
+| Graphs | Require relationships available at decision time |
+| Active learning | Prioritize informative reviews and preserve an independent sample |
+| Stacking | Combine signals if errors are complementary and latency permits |
 
-## Ejemplo de precios ordinales
+## Ordinal pricing example
 
-Comparar reglas, modelo ordinal y boosting. Probar embeddings de texto sanitizado y agrupaciones geográficas ajustadas por fold. Ensayar stacking con predicciones fuera de fold, calibrar y estimar el costo de enviar casos inciertos a revisión. Conservar la solución simple si el beneficio adicional no compensa el costo operativo.
+Compare rules, an ordinal model and boosting. Test sanitized text embeddings and geographic clusters fitted within each fold. Try stacking with out-of-fold predictions, calibrate and estimate the cost of referring uncertain cases for review. Keep the simple solution if incremental gains fail to justify operating costs.
 
-## Diagnóstico inicial del ejemplo de fraude
+## Initial fraud assessment
 
-| Campo | Lectura inicial |
+| Field | Initial interpretation |
 |---|---|
-| Objetivo | Reducir pérdidas esperadas bajo capacidad limitada de revisión |
-| Volumen | 2 000 000 de transacciones, 30 000 con etiqueta y 1 970 000 sin revisar |
-| Cobertura | 1,5 % etiquetado. La prevalencia poblacional de fraude sigue sin conocerse |
-| Modalidades | Tabla y secuencia temporal. Grafo condicionado a relaciones históricas disponibles |
-| Incógnitas | Selección de revisiones, duración hasta etiqueta definitiva, costos, capacidad diaria y latencia |
-| Primera acción | Reconstruir política vigente y diseñar una muestra de evaluación independiente |
+| Objective | Reduce expected losses under limited review capacity |
+| Volume | 2,000,000 transactions, 30,000 labeled and 1,970,000 unreviewed |
+| Coverage | 1.5% labeled. Population fraud prevalence remains unknown |
+| Modalities | Tabular and temporal sequences. Graphs depend on historical relationships being available |
+| Unknowns | Review selection, time to final label, costs, daily capacity and latency |
+| First action | Reconstruct current policy and design an independent evaluation sample |
 
-### Portafolio ilustrativo antes del primer entrenamiento
+### Illustrative portfolio before training
 
-| ID | Ruta | Prioridad y costo relativo | Razón para avanzar o detenerse |
+| ID | Approach | Priority and relative cost | Reason to proceed or stop |
 |---|---|---|---|
-| EXP-001 | Reglas vigentes | Alta, muy bajo | Cuantificar referencia y volumen de revisiones |
-| EXP-002 | Regresión logística | Alta, bajo | Medir señal lineal e interpretabilidad |
-| EXP-003 | LightGBM | Alta, bajo | Contrastar interacciones bajo el mismo protocolo |
-| EXP-004 | Isolation Forest | Alta, bajo | Buscar alertas complementarias revisables |
-| EXP-005 | Pseudoetiquetas | Media, medio | Proseguir si mejoran resultados sobre etiquetas reales reservadas para validación |
-| EXP-006 | Autoencoder | Media, medio | Comparar la representación con alternativas de menor costo |
-| EXP-007 | Stacking | Media, medio | Requiere predicciones fuera de fold y errores complementarios |
-| EXP-008 | Red de grafos | Condicional, alto | Descartar si las relaciones aparecen después de la decisión |
+| EXP-001 | Current rules | High, very low | Quantify baseline and review volume |
+| EXP-002 | Logistic regression | High, low | Measure linear signal and interpretability |
+| EXP-003 | LightGBM | High, low | Assess interactions under the same protocol |
+| EXP-004 | Isolation Forest | High, low | Seek complementary alerts suitable for review |
+| EXP-005 | Pseudo-labels | Medium, medium | Continue if results improve on real labels reserved for validation |
+| EXP-006 | Autoencoder | Medium, medium | Compare representations with cheaper alternatives |
+| EXP-007 | Stacking | Medium, medium | Requires out-of-fold predictions and complementary errors |
+| EXP-008 | Graph neural network | Conditional, high | Reject if relationships appear after the decision |
 
-Si la muestra revisada solo cubre alertas previas, el primer hito es estimar el sesgo de selección. Mientras falte evidencia representativa, las métricas de ese subconjunto describen únicamente los casos revisados. El [grafo dinámico](workflows.md) puede abrir una rama de etiquetado y suspender comparaciones poblacionales.
+If the reviewed sample covers only previous alerts, the first milestone is estimating selection bias. Until representative evidence becomes available, metrics from this subset describe only reviewed cases. The [dynamic graph](workflows.md) can open a labeling branch and suspend population-level comparisons.

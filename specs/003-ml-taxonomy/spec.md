@@ -1,13 +1,13 @@
-# 003 · Taxonomía
+# 003 · ML taxonomy
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Representar modalidad, tarea, paradigma, familia y combinación por separado.
+Represent modality, task, learning paradigm, model family, and combination strategy separately.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Se representa una red semisupervisada en un ensamble y se explica por qué una ruta es inviable sin etiquetas.
+Represent a semi-supervised neural network within an ensemble and explain why a particular approach is infeasible without labels.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
