@@ -1,10 +1,21 @@
 # Spec Kit ML
 
+> [!IMPORTANT]
+> **Pre-alpha · Active development.** Commands, workflows and file formats may change frequently, including in ways that break existing projects.
+
+Spec Kit ML extends GitHub Spec Kit to help teams **iterate faster across the machine learning lifecycle and build data products**. Starting with a business decision, teams can prepare data, test hypotheses, compare alternatives and use what they learn to improve the next experiment.
+
+## Ethical commitment and human oversight
+
+Faster iteration gives teams more opportunities to challenge assumptions, catch errors and find better outcomes for the people affected by a decision. We automate repeatable work to support that process. Full automation of the ML lifecycle is outside the project's goals.
+
+**People remain accountable for business decisions.** Decision owners define what success means, assess risks and trade-offs, and decide whether to act on a recommendation. A higher model score alone cannot justify deployment. The [first scientific review](specs/007-runtime/scientific-review.md) illustrates why the team recommended keeping a simple rule even though an ensemble scored higher.
+
+## Current scope
+
+The local prototype covers synthetic fraud detection with partial labels and segmentation without labels. The broader design spans supervised, unsupervised, semi-supervised and self-supervised learning, deep learning and hybrid solutions. Each capability requires independent verification.
+
 [Explore the 17 workflow tasks, owners and evidence](docs/workflows.md#workflow-map)
-
-Spec Kit ML extends GitHub Spec Kit with workflows for designing, running and reviewing machine learning experiments. The starting point is a decision someone needs to make. The harness asks whether ML adds value, proposes alternatives and preserves the evidence needed to approve, revise or retire a solution.
-
-**Pre-alpha · Local prototype.** The first iteration focuses on synthetic fraud detection with partial labels and segmentation without labels. The broader design spans supervised, unsupervised, semi-supervised and self-supervised learning, deep learning and hybrid solutions. Each capability requires independent verification.
 
 ## Build a data product with native Spec Kit commands
 
