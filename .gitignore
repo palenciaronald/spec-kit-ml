@@ -1,0 +1,16 @@
+# Regenerate with scripts/setup.sh
+.specify/
+.agents/
+.codex/agents/ml-*.toml
+.claude/agents/ml-*.md
+.kiro/agents/ml-*.json
+.runs/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.DS_Store
+.claude/skills/*/SKILL.md
+.kiro/skills/*/SKILL.md

@@ -1,0 +1,11 @@
+{
+  "owner": "Synthetic review team",
+  "decision": "Choose which transactions to inspect before settlement",
+  "baseline": "Inspect alerts from the current rule",
+  "kpi": "Prevented loss per week at 50 inspections per day",
+  "false_positive": "Unnecessary review time",
+  "false_negative": "Missed loss",
+  "total": 1000,
+  "labeled": 120,
+  "selection": "Only transactions flagged by the current rule were reviewed"
+}

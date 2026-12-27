@@ -1,13 +1,13 @@
-# 021 · Evaluación del harness
+# 021 · Harness evaluation
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Construir benchmarks sintéticos y fallos inyectados.
+Build synthetic benchmarks and inject failures.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-El informe distingue falsos positivos, detección, recuperación, costo y trazabilidad por cliente.
+Report false positives, detection, recovery, cost, and traceability separately for each client.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

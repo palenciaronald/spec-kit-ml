@@ -1,13 +1,13 @@
-# 020 · Entrega
+# 020 · Delivery
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Generar notebooks, ficha de modelo, informe, arquitectura y sustentación según perfil.
+Generate notebooks, a model card, a report, architecture documentation, and presentation materials as required by the profile.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Cada requisito obligatorio apunta a evidencia reproducible y cada cifra tiene una fuente.
+Every mandatory requirement links to reproducible evidence and every reported figure has a source.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

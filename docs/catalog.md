@@ -1,97 +1,99 @@
-# Catálogo propuesto
+# Agent and skill catalog
 
-## Agentes y entregas entre fases
+[Problem discovery](../specs/002-problem-discovery/spec.md) implements the problem-framer and initial solution-architect responsibilities through ml-business-understanding. Its four installed skills are listed in the spec. See [roles.json](../agents/roles.json) for all sixteen local roles. The broader catalog below is proposed.
 
-Los 38 roles siguientes son capacidades propuestas. El orquestador activa solo las necesarias. Una skill es un procedimiento reutilizable. Por ejemplo, el diseñador experimental elige la estrategia de partición, el investigador la utiliza y el auditor verifica que se respetó.
+## Agents and handoffs between phases
 
-### Dirección y razonamiento
+The 38 roles below represent proposed capabilities. The orchestrator activates only those needed. A skill is a reusable procedure. For example, the experiment designer selects a splitting strategy, the researcher applies it and the auditor checks compliance.
 
-| Agente | Responsabilidad y entrega |
+### Direction and reasoning
+
+| Agent | Responsibility and deliverable |
 |---|---|
-| ml-orchestrator | Resolver spec activa, asignar tareas y mantener el grafo y sus bloqueos |
-| problem-framer | Traducir la necesidad en una decisión medible con un responsable |
-| solution-architect | Comparar alternativas y entregar el portafolio priorizado |
-| research-agent | Investigar métodos y registrar fuentes, límites y aplicabilidad |
-| experiment-designer | Fijar hipótesis, particiones, métricas y reglas de parada |
-| resource-planner | Estimar cómputo, costo y tiempo. Reservar margen para la entrega |
+| ml-orchestrator | Resolve the active spec, assign tasks and maintain the graph and its blockers |
+| problem-framer | Translate the need into a measurable decision with an owner |
+| solution-architect | Compare alternatives and deliver a prioritized portfolio |
+| research-agent | Investigate methods and record sources, limits and applicability |
+| experiment-designer | Set hypotheses, splits, metrics and stopping rules |
+| resource-planner | Estimate compute, cost and time. Reserve time for delivery |
 
-### Datos
+### Data
 
-| Agente | Responsabilidad y entrega |
+| Agent | Responsibility and deliverable |
 |---|---|
-| data-discovery | Inventariar fuentes, permisos y disponibilidad temporal |
-| data-understanding | Caracterizar distribución, dependencia y representatividad |
-| data-quality | Validar contratos, duplicados y consistencia |
-| data-engineer | Producir transformaciones versionadas y reproducibles |
-| feature-engineer | Construir representaciones y demostrar su disponibilidad al inferir |
-| labeling-strategist | Evaluar selección y calidad de etiquetas. Proponer nuevas revisiones |
+| data-discovery | Inventory sources, permissions and availability over time |
+| data-understanding | Characterize distributions, dependencies and representativeness |
+| data-quality | Check contracts, duplicates and consistency |
+| data-engineer | Produce versioned, reproducible transformations |
+| feature-engineer | Build representations and demonstrate their availability at inference |
+| labeling-strategist | Assess label selection and quality. Propose further reviews |
 
-### Especialistas en modelado
+### Modeling specialists
 
-| Agente | Responsabilidad y entrega |
+| Agent | Responsibility and deliverable |
 |---|---|
-| supervised-learning | Comparar clasificación, regresión o ranking con referencias simples |
-| unsupervised-learning | Evaluar estabilidad de grupos, anomalías y representaciones |
-| semi-supervised-learning | Controlar pseudoetiquetas, propagación y validación con etiquetas reales |
-| deep-learning | Evaluar redes, preentrenamiento autosupervisado, transferencia y recursos |
-| time-series | Definir horizontes y producir evaluación retrospectiva temporal |
-| statistical-modeling | Estimar referencias probabilísticas, supuestos e incertidumbre |
-| ensemble-engineer | Medir complementariedad y probar combinaciones sin contaminación |
-| optimization-specialist | Traducir predicciones en decisiones bajo restricciones de factibilidad |
-| reinforcement-learning | Evaluar políticas secuenciales en episodios separados y entornos autorizados |
+| supervised-learning | Compare classification, regression or ranking against simple baselines |
+| unsupervised-learning | Evaluate cluster stability, anomalies and representations |
+| semi-supervised-learning | Control pseudo-labeling, propagation and validation on real labels |
+| deep-learning | Evaluate neural networks, self-supervised pretraining, transfer and resource needs |
+| time-series | Define horizons and run temporal backtests |
+| statistical-modeling | Estimate probabilistic baselines, assumptions and uncertainty |
+| ensemble-engineer | Measure complementarity and test combinations without leakage |
+| optimization-specialist | Translate predictions into decisions under feasibility constraints |
+| reinforcement-learning | Evaluate sequential policies in separate episodes and authorized environments |
 
-### Revisión
+### Review
 
-| Agente | Responsabilidad y entrega |
+| Agent | Responsibility and deliverable |
 |---|---|
-| model-evaluator | Comparar métricas, estabilidad e incertidumbre |
-| business-evaluator | Estimar costos, beneficios y sensibilidad a supuestos |
-| scientific-reviewer | Revisar independientemente diseño, evidencia y conclusiones |
-| leakage-auditor | Auditar particiones, exposición del test y proxies del objetivo |
-| explainability-reviewer | Verificar interpretaciones globales y por segmento |
-| responsible-ai-reviewer | Documentar riesgos de privacidad, sesgo e impacto |
-| code-reviewer | Revisar pruebas, mantenibilidad y reproducción en entorno limpio |
+| model-evaluator | Compare metrics, stability and uncertainty |
+| business-evaluator | Estimate costs, benefits and sensitivity to assumptions |
+| scientific-reviewer | Independently review design, evidence and conclusions |
+| leakage-auditor | Audit splits, test exposure and target proxies |
+| explainability-reviewer | Check global and segment-level interpretations |
+| responsible-ai-reviewer | Document privacy risks, bias and impact |
+| code-reviewer | Review tests, maintainability and reproducibility in a clean environment |
 
-### Ingeniería y operación
+### Engineering and operations
 
-| Agente | Responsabilidad y entrega |
+| Agent | Responsibility and deliverable |
 |---|---|
-| ml-engineer | Empaquetar y demostrar paridad entre interfaces |
-| mlops-engineer | Registrar, desplegar y ensayar recuperación de la versión anterior |
-| monitoring-engineer | Definir señales, alertas y responsables |
-| retraining-manager | Investigar degradación e iniciar comparación con el modelo vigente |
-| infrastructure-engineer | Preparar entornos reproducibles y límites de acceso y consumo |
+| ml-engineer | Package the model and demonstrate parity across interfaces |
+| mlops-engineer | Register, deploy and rehearse restoring the previous version |
+| monitoring-engineer | Define signals, alerts and owners |
+| retraining-manager | Investigate degradation and initiate comparison with the current model |
+| infrastructure-engineer | Prepare reproducible environments and set access and resource limits |
 
-### Comunicación y entrega
+### Communication and delivery
 
-| Agente | Responsabilidad y entrega |
+| Agent | Responsibility and deliverable |
 |---|---|
-| technical-writer | Redactar documentación y fichas con evidencia rastreable |
-| notebook-author | Construir una narrativa ejecutable de principio a fin |
-| visualization-specialist | Diseñar gráficos con unidades, población e incertidumbre |
-| presentation-builder | Organizar decisiones, resultados y limitaciones para la audiencia |
-| delivery-reviewer | Comprobar requisitos, archivos permitidos y preparación de la defensa |
+| technical-writer | Write documentation and cards with traceable evidence |
+| notebook-author | Build a narrative that runs end to end |
+| visualization-specialist | Design charts with units, population and uncertainty |
+| presentation-builder | Organize decisions, results and limitations for the audience |
+| delivery-reviewer | Check requirements, permitted files and readiness to defend the work |
 
-### Traspaso de trabajo
+### Handoffs
 
-Cada agente recibe objetivo, entradas versionadas, recursos permitidos y criterio de cierre. Devuelve estado GO, REVISAR o NO-GO, hallazgos, supuestos, artefactos, riesgos y siguiente acción. Por ejemplo, si el auditor detecta precios en texto libre, el orquestador bloquea la rama textual, devuelve el hallazgo al ingeniero de variables y exige una nueva auditoría antes de reconstruir el ensamble.
+Each agent receives an objective, versioned inputs, permitted resources and a completion criterion. It returns GO, REVIEW or NO-GO along with findings, assumptions, artifacts, risks and the next action. For example, if the auditor finds prices in free text, the orchestrator blocks the text branch, returns the finding to the feature engineer and requires a new audit before rebuilding the ensemble.
 
-## Mapa de skills por área
+## Skills by area
 
-El orquestador selecciona roles por necesidad. Un mismo ejecutor puede asumir varios roles compatibles. Separar la revisión independiente de la autoría del candidato. Mantener una definición fuente y probar paridad entre Claude Code, Codex y Kiro.
+The orchestrator selects roles as needed. One executor may take on multiple compatible roles. Keep independent review separate from candidate authorship. Maintain a single source definition and test parity across Claude Code, Codex and Kiro.
 
-| Área | Roles | Skills iniciales |
+| Area | Roles | Initial skills |
 |---|---|---|
-| Dirección | ml-orchestrator, problem-framer, solution-architect, research-agent, experiment-designer, resource-planner | problem-framing, business-kpi, cost-matrix, ml-feasibility, experiment-design, sample-size-review |
-| Datos | data-discovery, data-understanding, data-quality, data-engineer, feature-engineer, labeling-strategist | data-profiling, data-contract, dataset-versioning, duplicate-detection, target-audit, point-in-time-validation, feature-selection |
-| Modelado | supervised-learning, unsupervised-learning, semi-supervised-learning, deep-learning, time-series, statistical-modeling, ensemble-engineer, optimization-specialist, reinforcement-learning | split-strategy, cross-validation, baseline, model-tournament, hyperparameter-tuning, clustering, pseudo-labeling, self-supervision, transfer-learning, stacking |
-| Revisión | model-evaluator, business-evaluator, scientific-reviewer, leakage-auditor, explainability-reviewer, responsible-ai-reviewer, code-reviewer | leakage-audit, metric-selection, calibration, threshold-optimization, error-analysis, bootstrap-ci, significance-testing, stability-analysis, shap-analysis, segment-analysis, fairness-audit |
-| Operación | ml-engineer, mlops-engineer, monitoring-engineer, retraining-manager, infrastructure-engineer | model-packaging, inference-parity, batch-inference, api-inference, drift-detection, performance-monitoring, retraining, rollback |
-| Entrega | technical-writer, notebook-author, visualization-specialist, presentation-builder, delivery-reviewer | model-card, dataset-card, experiment-report, executive-summary, defense-preparation |
+| Direction | ml-orchestrator, problem-framer, solution-architect, research-agent, experiment-designer, resource-planner | problem-framing, business-kpi, cost-matrix, ml-feasibility, experiment-design, sample-size-review |
+| Data | data-discovery, data-understanding, data-quality, data-engineer, feature-engineer, labeling-strategist | data-profiling, data-contract, dataset-versioning, duplicate-detection, target-audit, point-in-time-validation, feature-selection |
+| Modeling | supervised-learning, unsupervised-learning, semi-supervised-learning, deep-learning, time-series, statistical-modeling, ensemble-engineer, optimization-specialist, reinforcement-learning | split-strategy, cross-validation, baseline, model-tournament, hyperparameter-tuning, clustering, pseudo-labeling, self-supervision, transfer-learning, stacking |
+| Review | model-evaluator, business-evaluator, scientific-reviewer, leakage-auditor, explainability-reviewer, responsible-ai-reviewer, code-reviewer | leakage-audit, metric-selection, calibration, threshold-optimization, error-analysis, bootstrap-ci, significance-testing, stability-analysis, shap-analysis, segment-analysis, fairness-audit |
+| Operations | ml-engineer, mlops-engineer, monitoring-engineer, retraining-manager, infrastructure-engineer | model-packaging, inference-parity, batch-inference, api-inference, drift-detection, performance-monitoring, retraining, rollback |
+| Delivery | technical-writer, notebook-author, visualization-specialist, presentation-builder, delivery-reviewer | model-card, dataset-card, experiment-report, executive-summary, defense-preparation |
 
-## Contrato de skill
+## Skill contract
 
-Cada skills/<nombre>/SKILL.md describe activación, límites, entradas, procedimiento, permisos, salidas y aceptación. Adjuntar scripts/, references/, schemas/ y tests/ según corresponda. Ejemplo de salida de leakage-audit para un conjunto sintético de precios.
+Each `skills/<name>/SKILL.md` describes activation, limits, inputs, procedure, permissions, outputs and acceptance. Include `scripts/`, `references/`, `schemas/` and `tests/` as appropriate. The example below shows `leakage-audit` output for a synthetic pricing dataset.
 
 ```json
 {
@@ -99,24 +101,24 @@ Cada skills/<nombre>/SKILL.md describe activación, límites, entradas, procedim
   "version": 1,
   "status": "NO-GO",
   "evidence": ["audit/target-proxy.json"],
-  "findings": [{"column": "description", "reason": "precio explícito"}],
+  "findings": [{"column": "description", "reason": "explicit price"}],
   "severity": "critical",
-  "action": "sanitizar texto y repetir auditoría",
+  "action": "sanitize the text and repeat the audit",
   "reviewer": "leakage-auditor"
 }
 ```
 
-## Perfiles
+## Profiles
 
-| Perfil | Prioridad |
+| Profile | Priority |
 |---|---|
-| technical-assessment | Enunciado, plazo, reproducibilidad y sustentación |
-| research | Literatura, hipótesis, incertidumbre y evidencia negativa |
-| exploratory | Diagnóstico y siguientes preguntas |
-| proof-of-concept | Viabilidad bajo presupuesto |
-| production | Fiabilidad, permisos, operación y rollback |
-| competition | Reglas de participación, validación y formato de entrega |
-| consulting | Decisión, impacto y transferencia al cliente |
-| existing-project | Inventario, compatibilidad y migración incremental |
-| audit | Revisión independiente y hallazgos reproducibles |
-| educational | Explicación, ejercicios y evaluación del aprendizaje |
+| technical-assessment | Brief, deadline, reproducibility and oral defense |
+| research | Literature, hypotheses, uncertainty and negative evidence |
+| exploratory | Initial assessment and follow-up questions |
+| proof-of-concept | Feasibility within budget |
+| production | Reliability, permissions, operations and rollback |
+| competition | Participation rules, validation and submission format |
+| consulting | Decision, impact and handover to the client |
+| existing-project | Inventory, compatibility and incremental migration |
+| audit | Independent review and reproducible findings |
+| educational | Explanation, exercises and assessment of learning |

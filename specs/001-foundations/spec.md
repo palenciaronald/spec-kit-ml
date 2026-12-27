@@ -1,13 +1,13 @@
-# 001 · Fundamentos
+# 001 · Foundations
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Definir precedencia entre constitución, políticas, perfil y configuración.
+Define precedence among the constitution, policies, profile, and configuration.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Una configuración incompatible produce un diagnóstico que identifica ambas reglas.
+When two rules conflict, the configuration diagnostic identifies both rules.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

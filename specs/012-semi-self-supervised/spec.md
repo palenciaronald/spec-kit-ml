@@ -1,13 +1,17 @@
-# 012 · Semi y autosupervisado
+# 012 · Semi-supervised and self-supervised learning
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Gestionar pseudoetiquetas, aprendizaje activo y preentrenamiento.
+Manage pseudo-labels, active learning, and pretraining.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Se distingue el origen de etiquetas y se excluye el test de ajuste y selección.
+Distinguish label sources and exclude the test set from fitting and selection.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
+
+**MVP · semi-supervised-pipeline** — [ml-semi-supervised-learning](../../agents/roles.json) · [Skill](../../skills/semi-supervised-pipeline/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)
+
+**MVP · label-quality-validation** — [ml-semi-supervised-learning](../../agents/roles.json) · [Skill](../../skills/label-quality-validation/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)

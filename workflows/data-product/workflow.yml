@@ -1,0 +1,90 @@
+schema_version: "1.0"
+workflow:
+  id: data-product
+  name: Spec-driven data product
+  version: "0.1.0"
+  author: Spec Kit ML contributors
+  description: Build and review a scoped ML product with native Spec Kit commands.
+requires:
+  speckit_version: ">=1.4.7"
+inputs:
+  brief:
+    type: string
+    required: true
+    prompt: "Describe the decision, actor, constraints, evidence and permitted data."
+  integration:
+    type: string
+    default: "auto"
+  start:
+    type: string
+    default: ""
+  proceed:
+    type: string
+    default: ""
+  build:
+    type: string
+    default: ""
+steps:
+  - id: authorize
+    type: gate
+    verdict_input: start
+    message: "Allow the configured agent to edit project files and use its quota? Use a clean feature workspace."
+    options: [approve, reject]
+    on_reject: abort
+  - id: constitution
+    command: speckit.constitution
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Use {{ inputs.brief }} to establish durable rules for decision ownership, data permissions, test isolation, budgets and review. Preserve existing stricter rules. Keep project facts separate. Return the business case questions."
+  - id: specify
+    command: speckit.specify
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Create the feature for {{ inputs.brief }} under the constitution. Include a business case section with owner, decision, intervention, baseline, KPI, cost matrix, capacity, constraints and open assumptions."
+  - id: clarify
+    command: speckit.clarify
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Clarify decision time, target availability, unit, selection bias, leakage, cost tradeoffs and success thresholds. Document answers in the active spec. Leave unresolved facts explicit."
+  - id: case-review
+    type: gate
+    verdict_input: proceed
+    message: "Approve the clarified business case and permissions for planning? Reject unresolved blockers."
+    options: [approve, reject]
+    on_reject: abort
+  - id: plan
+    command: speckit.plan
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Derive business-case.md from the active spec and constitutional rules. Plan reproducible EDA, feature contracts, baseline, splits, training, validation, test isolation, iteration cap, stop criteria, inference and delivery. Name artifact paths and metric owners."
+  - id: tasks
+    command: speckit.tasks
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Create dependency-ordered tasks for data checks, a runnable EDA notebook, fold-local variables, training, validation-only search, frozen test, scoring, tests and review. Link every obligation to evidence. Parallelize only independent outputs."
+  - id: checklist
+    command: speckit.checklist
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Check requirement quality for the business case, scientific protocol, release, reproducibility and safety. Record questions for the human reviewer."
+  - id: analyze
+    command: speckit.analyze
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Read-only. Audit the entire active product across constitution, business case, spec, plan, tasks, checklists, data contracts, notebooks, source, tests and available runs. Trace each claim to evidence. Report missing items and blockers."
+  - id: implementation-review
+    type: gate
+    verdict_input: build
+    message: "Review checklist files and analysis. Approve only after resolving blockers and confirming compute, test and delivery permissions."
+    options: [approve, reject]
+    on_reject: abort
+  - id: implement
+    command: speckit.implement
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Execute the approved active tasks and run the resulting data product locally. Use the planned bounded validation loop. Freeze before final test. Run notebooks, tests and sample inference. Report paths, failures and remaining review. For the explicit synthetic iteration example use uv run --locked specml iterate --output .runs/iteration. Never substitute that fixture for another project. Do not deploy."
+  - id: evidence-audit
+    command: speckit.analyze
+    integration: "{{ inputs.integration }}"
+    input:
+      args: "Read-only final audit of the active product. Compare every requirement and task to actual code, notebook execution, data provenance, effective parameters, trial history, test exposure, inference, costs and evidence files. Flag missing independent review. Do not promote."

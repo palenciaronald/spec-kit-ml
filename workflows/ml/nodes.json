@@ -1,0 +1,19 @@
+[
+  {"id":"problem-discovery","spec":"002","owner":"business-understanding","needs":[],"evidence":["brief"]},
+  {"id":"data-assessment","spec":"008","owner":"data-understanding","needs":["problem-discovery"],"evidence":["audit"]},
+  {"id":"experiment-design","spec":"009","owner":"experiment-designer","needs":["data-assessment"],"evidence":["splits","rule"]},
+  {"id":"supervised-pipeline","spec":"010","owner":"supervised-learning","needs":["experiment-design"],"evidence":["supervised"]},
+  {"id":"unsupervised-pipeline","spec":"011","owner":"unsupervised-learning","needs":["experiment-design"],"evidence":["anomaly"]},
+  {"id":"semi-supervised-pipeline","spec":"012","owner":"semi-supervised-learning","needs":["experiment-design"],"evidence":["semi"]},
+  {"id":"deep-learning-pipeline","spec":"013","owner":"deep-learning","needs":["experiment-design"],"evidence":["neural"],"optional":"neural"},
+  {"id":"cross-validation","spec":"009","owner":"supervised-learning","needs":["supervised-pipeline"],"evidence":["fold-check"]},
+  {"id":"cluster-stability","spec":"011","owner":"unsupervised-learning","needs":["unsupervised-pipeline"],"evidence":["segmentation"]},
+  {"id":"label-quality-validation","spec":"012","owner":"semi-supervised-learning","needs":["semi-supervised-pipeline"],"evidence":["label-quality"]},
+  {"id":"neural-model-evaluation","spec":"013","owner":"deep-learning","needs":["deep-learning-pipeline"],"evidence":["neural-evaluation"],"optional":"neural"},
+  {"id":"candidate-repository","spec":"016","owner":"experiment-tracker","needs":["cross-validation","cluster-stability","label-quality-validation","neural-model-evaluation"],"evidence":["candidates"]},
+  {"id":"ensemble-design","spec":"015","owner":"ensemble-engineer","needs":["candidate-repository"],"evidence":["stack"]},
+  {"id":"individual-model-evaluation","spec":"017","owner":"model-evaluator","needs":["candidate-repository"],"evidence":["evaluation"]},
+  {"id":"comparative-evaluation","spec":"017","owner":"model-evaluator","needs":["individual-model-evaluation","ensemble-design"],"evidence":["comparison"]},
+  {"id":"business-validation","spec":"017","owner":"evaluation-business","needs":["comparative-evaluation"],"evidence":["business-validation"]},
+  {"id":"independent-review","spec":"017","owner":"scientific-reviewer","needs":["business-validation"],"evidence":["compliance"]}
+]

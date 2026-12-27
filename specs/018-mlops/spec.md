@@ -1,13 +1,13 @@
-# 018 · Operación
+# 018 · Operations
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Empaquetar, desplegar, monitorear, reentrenar y retirar versiones.
+Package, deploy, monitor, retrain, and retire model versions.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Un cambio concurrente no altera la versión aprobada y un fallo de despliegue recupera el modelo previo.
+A concurrent change leaves the approved version intact. A failed deployment restores the previous model.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

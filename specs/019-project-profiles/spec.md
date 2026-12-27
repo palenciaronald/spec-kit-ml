@@ -1,13 +1,13 @@
-# 019 · Perfiles
+# 019 · Project profiles
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Separar prioridades, permisos y entregables del método científico.
+Separate priorities, permissions, and deliverables from the scientific method.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-El mismo dataset admite investigación y prueba técnica con obligaciones distintas.
+The same dataset supports research and technical assessment projects with different obligations.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

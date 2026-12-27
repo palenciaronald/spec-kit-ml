@@ -1,0 +1,19 @@
+schema_version: "1.0"
+extension:
+  id: ml
+  name: Spec Kit ML
+  version: "0.2.0"
+  description: Run the local synthetic ML verification workflow in this checkout.
+  category: process
+  effect: read-write
+  author: Spec Kit ML contributors
+requires:
+  speckit_version: ">=1.4.7"
+provides:
+  commands:
+    - name: speckit.ml.run
+      file: commands/speckit.ml.run.md
+      description: Verify the active ML delivery and run the synthetic cases.
+    - name: speckit.ml.discover
+      file: commands/speckit.ml.discover.md
+      description: Frame a decision and compare alternatives before training.

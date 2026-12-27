@@ -1,13 +1,13 @@
-# 004 · Integración con Spec Kit
+# 004 · Spec Kit integration
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Crear preset, extensión, plantillas y workflows versionados.
+Create a versioned preset, extension, templates, and workflows.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Inicializar dos veces conserva ediciones locales y permite resolver otra spec activa.
+Initializing twice preserves local edits and allows the project to resolve a different active spec.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

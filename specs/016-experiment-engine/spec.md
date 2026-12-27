@@ -1,13 +1,15 @@
-# 016 · Experimentación
+# 016 · Experiment engine
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Registrar hipótesis, parentesco, búsqueda, fallos y consumo.
+Record hypotheses, experiment lineage, search history, failures, and resource usage.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Un experimento repetido recupera evidencia vigente y un presupuesto agotado detiene nuevos intentos.
+Repeating an experiment retrieves evidence that remains valid. An exhausted budget prevents further attempts.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
+
+**MVP · candidate-repository** — [ml-experiment-tracker](../../agents/roles.json) · [Skill](../../skills/candidate-repository/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)

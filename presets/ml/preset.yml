@@ -1,0 +1,26 @@
+schema_version: "1.0"
+preset:
+  id: ml
+  name: ML evidence
+  version: "0.2.0"
+  author: Spec Kit ML contributors
+  description: Extend the standard feature specification with scientific acceptance criteria.
+requires:
+  speckit_version: ">=1.4.7"
+provides:
+  templates:
+    - type: template
+      name: spec-template
+      file: templates/evidence.md
+      description: Append ML decision and evidence requirements.
+      strategy: append
+    - type: template
+      name: plan-template
+      file: templates/protocol.md
+      description: Connect the business case to scientific decisions.
+      strategy: append
+    - type: template
+      name: tasks-template
+      file: templates/delivery.md
+      description: Require evidence for data product tasks.
+      strategy: append

@@ -1,13 +1,13 @@
-# 022 · Mejora continua
+# 022 · Continuous improvement
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Convertir retrospectivas en propuestas versionadas y aisladas.
+Turn retrospective findings into isolated, versioned proposals.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Una mejora se prueba contra regresiones y requiere revisión antes de actualizar políticas compartidas.
+Test a proposed improvement against regression cases and require review before updating shared policies.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)

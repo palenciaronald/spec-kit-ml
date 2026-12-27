@@ -1,0 +1,41 @@
+{
+  "agent": "ml-business-understanding",
+  "status": "REVIEW",
+  "decision_brief": {
+    "owner": "Synthetic review team",
+    "decision": "Choose which transactions to inspect before settlement",
+    "baseline": "Inspect alerts from the current rule",
+    "kpi": "Prevented loss per week at 50 inspections per day",
+    "false_positive": "Unnecessary review time",
+    "false_negative": "Missed loss",
+    "cost_unit": null
+  },
+  "labels": {
+    "coverage": 0.12,
+    "selection": "Only transactions flagged by the current rule were reviewed",
+    "risk": "Selection bias may invalidate population estimates. Unlabeled cases are unknown."
+  },
+  "alternatives": [
+    {
+      "route": "baseline",
+      "cost": "Existing operating effort",
+      "reason": "Measure the current process first."
+    },
+    {
+      "route": "collect-labels",
+      "cost": "Sampling and reviewer time",
+      "reason": "Selection bias may invalidate population estimates. Unlabeled cases are unknown."
+    },
+    {
+      "route": "supervised",
+      "cost": "Engineering, validation and monitoring",
+      "reason": "Defer until evidence supports the objective."
+    }
+  ],
+  "questions": [
+    "Which common unit supports the cost comparison?",
+    "Can an independent sample include cases missed by the current process?"
+  ],
+  "next_action": "Which common unit supports the cost comparison?",
+  "training_authorized": false
+}

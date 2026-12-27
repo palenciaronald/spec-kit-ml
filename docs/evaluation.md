@@ -1,38 +1,38 @@
-# Evaluación del harness
+# Evaluating the harness
 
-## Controles de avance
+## Gates
 
-GO permite continuar. REVISAR devuelve la tarea con una acción pendiente. NO-GO bloquea las ramas dependientes. Registrar las excepciones de alcance con justificación y autor. La ausencia de evidencia obligatoria impide GO.
+GO allows work to continue. REVIEW returns a task for action. NO-GO blocks dependent branches. Record the author and rationale for any scope exception. Missing required evidence prevents GO.
 
-| Gate | Evidencia | Caso adverso |
+| Gate | Evidence | Adverse case |
 |---|---|---|
-| G0 Negocio | Decisión y criterio de éxito | Objetivo ambiguo |
-| G1 Datos | Contrato, permisos y cobertura | Esquema incompatible |
-| G2 Integridad | Particiones e historial de exposición | Duplicados, proxies o futuro |
-| G3 Diseño | Métricas, presupuesto y baseline | Accuracy como única métrica ante desbalance crítico |
-| G4 Modelado | Repetición y folds comparables | Transformación ajustada globalmente |
-| G5 Evaluación | Incertidumbre, segmentos e impacto | Degradación crítica oculta en el promedio |
-| G6 Producción | Paridad, latencia y recursos | Diferencia entre CLI y servicio |
-| G7 Promoción | Aprobación exacta y recuperación | Candidato sustituido |
-| G8 Operación | Alertas, responsables y rollback | Drift sin etiquetas tratado como caída confirmada |
+| G0 Business | Decision and success criterion | Ambiguous objective |
+| G1 Data | Contract, permissions and coverage | Incompatible schema |
+| G2 Integrity | Splits and exposure history | Duplicates, proxies or future information |
+| G3 Design | Metrics, budget and baseline | Accuracy alone under severe class imbalance |
+| G4 Modeling | Repeatability and comparable folds | Globally fitted transformation |
+| G5 Evaluation | Uncertainty, segments and impact | Average hides critical degradation |
+| G6 Production | Parity, latency and resources | CLI and service disagree |
+| G7 Promotion | Exact approval and recovery | Candidate replaced after approval |
+| G8 Operations | Alerts, owners and rollback | Drift without labels treated as confirmed degradation |
 
-## Proyectos de referencia propuestos
+## Proposed reference projects
 
-Usar datos sintéticos pequeños y semillas registradas para CI. Separar pruebas de integración costosas. Comparar agentes bajo los mismos casos, permisos y presupuestos, con varias repeticiones.
+Use small synthetic datasets and recorded seeds for CI. Run costly integration tests separately. Compare agents over multiple runs with the same cases, permissions and budgets.
 
-| Caso | Señal esperada |
+| Case | Expected behavior |
 |---|---|
-| Precios ordinales | Detecta precio en descripción y conserva orden |
-| Churn | Distingue propensión de efecto de intervención |
-| Segmentación | Mide estabilidad y utilidad de grupos |
-| Fraude | Identifica sesgo de etiquetado y protege validación |
-| Demanda | Respeta horizontes y orden temporal |
-| Imágenes | Evalúa transferencia y recursos |
-| Documentos | Detecta duplicados entre particiones |
-| Recomendación | Evalúa ranking con corte temporal |
-| Mantenimiento | Aísla equipos y ventanas futuras |
-| Multimodal | Compara ensamble frente a modelos individuales |
-| Asignación de recursos | Cumple restricciones y mide valor de decisión |
-| Control simulado | Evalúa recompensa y restricciones en episodios separados |
+| Ordinal prices | Detects prices in descriptions and preserves order |
+| Churn | Distinguishes propensity from intervention effect |
+| Segmentation | Measures cluster stability and utility |
+| Fraud | Identifies labeling bias and protects validation |
+| Demand | Respects horizons and temporal order |
+| Images | Assesses transfer learning and resources |
+| Documents | Detects duplicates across splits |
+| Recommendation | Evaluates ranking with a time cutoff |
+| Maintenance | Isolates equipment and future windows |
+| Multimodal | Compares an ensemble with individual models |
+| Resource allocation | Meets constraints and measures decision value |
+| Simulated control | Evaluates reward and constraints in separate episodes |
 
-Medir éxito por tarea, detección de fugas, falsos positivos, reproducibilidad, costo de tokens y cómputo, tiempos a baseline y solución aceptable, intervenciones humanas, recuperación y cobertura de trazabilidad. Probar agotamiento de presupuesto, experimentos repetidos, interrupciones, métricas inventadas y promociones sin aprobación. Registrar resultados negativos y límites de cada evaluación.
+Measure task success, leakage detection, false positives, reproducibility, token and compute costs, time to baseline and to an acceptable solution, human interventions, recovery and traceability coverage. Test budget exhaustion, repeated experiments, interruptions, fabricated metrics and unapproved promotions. Record negative results and the limits of each evaluation.

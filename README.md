@@ -1,52 +1,85 @@
-# spec-kit-ml
-An agentic, spec-driven engineering harness for the entire Machine Learning lifecycle, from problem discovery to production and continuous improvement.
+# Spec Kit ML
 
-## Spec Kit ML
+[Explore the 17 workflow tasks, owners and evidence](docs/workflows.md#workflow-map)
 
-El harness parte de una decisión que alguien necesita tomar. Investiga si ML aporta valor, propone alternativas, ejecuta experimentos comparables y conserva la evidencia que permite aprobar, revisar o retirar una solución.
+Spec Kit ML extends GitHub Spec Kit with workflows for designing, running and reviewing machine learning experiments. The starting point is a decision someone needs to make. The harness asks whether ML adds value, proposes alternatives and preserves the evidence needed to approve, revise or retire a solution.
 
-**Estado inicial · Diseño y especificaciones.** El repositorio aún no incluye una CLI instalable, agentes ejecutables ni integración con GitHub Spec Kit. El alcance incluye desde el inicio aprendizaje supervisado, no supervisado, semi y autosupervisado, deep learning y soluciones híbridas. Cada capacidad tendrá pruebas independientes.
+**Pre-alpha · Local prototype.** The first iteration focuses on synthetic fraud detection with partial labels and segmentation without labels. The broader design spans supervised, unsupervised, semi-supervised and self-supervised learning, deep learning and hybrid solutions. Each capability requires independent verification.
 
-## Cómo funciona el harness
+## Build a data product with native Spec Kit commands
 
-El [ciclo de experimentación](docs/experimentation.md) es el centro del diseño. Cada vuelta debe explicar qué se aprendió, qué cambia y por qué vale la pena continuar o detenerse.
+Follow the [data product lifecycle](docs/data-product.md) for constitution, business case, clarification, planning, tasks, checklist, analysis, implementation and post-run audit. Try the bounded synthetic model loop independently with `uv run --locked specml iterate --output .runs/iteration`.
+
+## MVP at a glance
+
+The [execution map](docs/workflows.md#trace-a-task) links 17 stages to the
+[16-role catalog](agents/roles.json) and [20 domain skills](skills/).
+The [manifest](workflows/ml/nodes.json) constrains a fixed Python runner.
+It prepares agent handoffs without launching live clients. Read the
+[scientific review](specs/007-runtime/scientific-review.md) before interpreting the scores.
+
+## Find the agent and skills behind a spec
+
+[002 · Problem discovery](specs/002-problem-discovery/spec.md) maps the
+[agent](agents/roles.json) to [four domain skills](skills/) and a
+[Spec Kit command](extensions/ml/commands/speckit.ml.discover.md).
+Inspect the [sample decision brief](examples/decision-brief.json).
+
+```sh
+bash scripts/setup.sh 002-problem-discovery
+uv run --locked specml discover --input examples/discovery.json
+```
+
+## Run the local workflow
+
+From the repository root, follow the [Spec Kit integration guide](docs/integration.md) for prerequisites and setup details. Use the runtime spec for the first demonstration.
+
+```sh
+bash scripts/setup.sh 007-runtime
+specify workflow run workflows/ml/workflow.yml
+```
+
+The [workflow](workflows/ml/workflow.yml) checks the active spec and tasks, runs the test suite and invokes the local experiment runner. Inspect the results in `.runs/mvp` using the [engine guide](examples/engine.md). A successful run demonstrates local behavior. Independent scientific review and production approval remain separate decisions.
+
+## How the harness works
+
+The [experiment loop](docs/experimentation.md) is central to the design. Each iteration should explain what the team learned, what changes and why to continue or stop.
 
 ```mermaid
 flowchart LR
-    A[Diagnóstico] --> B[Alternativas]
-    B --> C[Grafo dinámico]
-    C --> D[Experimentos]
-    D --> E[Análisis de errores]
-    E -->|Cambiar o combinar modelos| C
-    E -->|Reformular problema| A
-    E -->|Candidato listo| F[Revisión independiente]
-    F --> G[Operación y monitoreo]
-    G -->|Nueva evidencia| A
+    A[Initial assessment] --> B[Alternatives]
+    B --> C[Dynamic graph]
+    C --> D[Experiments]
+    D --> E[Error analysis]
+    E -->|Change or combine models| C
+    E -->|Reframe problem| A
+    E -->|Candidate ready| F[Independent review]
+    F --> G[Operations and monitoring]
+    G -->|New evidence| A
 ```
 
-El [diseño de workflows dinámicos](docs/workflows.md) describe cómo sustituir modelos, combinar señales y decidir qué resultados siguen vigentes.
+The [dynamic workflow design](docs/workflows.md) explains how to replace models, combine signals and determine which results remain valid.
 
-## Guía de lectura
+## Reading guide
 
-1. [Visión, razonamiento y ejemplos](docs/vision.md)
-2. [Arquitectura y contratos de ejecución](docs/architecture.md)
-3. [Catálogo de agentes, skills y perfiles](docs/catalog.md)
-4. [Perfil de prueba técnica y caso de referencia](docs/technical-assessment.md)
-5. [Evaluación del harness](docs/evaluation.md)
-6. [Hoja de ruta con 24 especificaciones](specs/README.md)
-7. [Configuración de ejemplo](examples/project.yaml) e [historial de decisiones](docs/decisions.md)
-8. [Análisis integral del proyecto y decisiones pendientes](docs/analisis-proyecto.md)
+1. [Vision, reasoning and examples](docs/vision.md)
+2. [Architecture and execution contracts](docs/architecture.md)
+3. [Catalog of agents, skills and profiles](docs/catalog.md)
+4. [Technical assessment profile and reference case](docs/technical-assessment.md)
+5. [Harness evaluation](docs/evaluation.md)
+6. [Roadmap with 25 specifications](specs/README.md)
+7. [Example configuration](examples/project.yaml) and [decision history](docs/decisions.md)
+8. [Historical project analysis and open questions](docs/project-analysis.md)
 
-Para continuar el desarrollo desde otro asistente, lee [AGENTS.md](AGENTS.md). La [constitución](constitution.md) define las reglas comunes.
+Read the [contribution guide](CONTRIBUTING.md) to get involved. The [constitution](constitution.md) defines shared rules. See [AGENTS.md](AGENTS.md) to continue development with another assistant.
 
-## Experiencia prevista
+## Proposed project experience
 
-La CLI propuesta se llama `specml`. Cada proyecto conservará su configuración y sus ejecuciones en su propio espacio de trabajo.
+The design calls for each project to keep its configuration and runs in its own workspace. The following sketch illustrates possible `specml` commands beyond the current local runner.
 
 ```sh
-# Diseño de interfaz, todavía sin implementar
+# Proposed interface for future iterations
 specml init --profile technical-assessment
-specml discover
 specml propose
 specml plan
 specml experiment
@@ -55,8 +88,8 @@ specml review
 specml deliver
 ```
 
-Una sesión podría empezar con «Usa este harness para desarrollar la prueba. Lee el enunciado, identifica las restricciones y entregables, examina los datos y propón varias estrategias antes de entrenar». El perfil determina prioridades y permisos. El diagnóstico determina los métodos.
+A session might begin with “Use this harness for the technical assessment. Read the brief, identify constraints and deliverables, examine the data and propose several strategies before training.” The profile sets priorities and permissions. The initial assessment guides method selection.
 
-## Entornos de ejecución
+## Execution environments
 
-[Databricks](specs/024-databricks/spec.md) es el primer adaptador remoto propuesto. El modo local se mantiene independiente.
+[Databricks](specs/024-databricks/spec.md) is the first proposed remote adapter. Local execution remains independent.

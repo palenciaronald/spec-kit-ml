@@ -1,142 +1,144 @@
-# Arquitectura propuesta
+# Proposed architecture
 
-## Arquitectura completa del harness
+[Explore the 17 workflow tasks, owners and evidence](workflows.md#workflow-map)
 
-El ciclo de experimentación conecta la decisión de negocio con la evidencia. El arquitecto propone rutas. El motor determina cuáles son ejecutables, conserva el historial de cada intento y devuelve los resultados al diseñador experimental. Un proyecto puede terminar con un modelo, una regla, una solicitud de mejores datos o una decisión fundamentada de detenerse.
+## Harness overview
+
+The experiment loop connects business decisions with evidence. The architect proposes approaches. The engine checks feasibility, keeps each attempt on record and returns results to the experiment designer. A project may conclude with a model, a rule, a request for better data or a reasoned decision to stop.
 
 ```mermaid
 flowchart TB
-    U[Usuario y responsable de la decisión] --> A
-    subgraph A[1. Interacción y especificación]
-      A1[Spec Kit] --> A2[Perfil, requisitos y restricciones]
-      A2 --> A3[Criterios de aceptación]
+    U[User and decision owner] --> A
+    subgraph A[1. Interaction and specification]
+      A1[Spec Kit] --> A2[Profile, requirements and constraints]
+      A2 --> A3[Acceptance criteria]
     end
     A --> B
-    subgraph B[2. Razonamiento y diseño]
-      B1[Descubrimiento del problema] --> B2[Diagnóstico de datos]
-      B2 --> B3[Alternativas e hipótesis]
+    subgraph B[2. Reasoning and design]
+      B1[Problem discovery] --> B2[Data assessment]
+      B2 --> B3[Alternatives and hypotheses]
     end
     B --> C
-    subgraph C[3. Orquestación]
-      C1[Selección de agentes y skills] --> C2[Grafo de tareas]
-      C3[Estado, permisos y presupuesto] --> C2
+    subgraph C[3. Orchestration]
+      C1[Agent and skill selection] --> C2[Task graph]
+      C3[State, permissions and budget] --> C2
     end
     C --> D
-    subgraph D[4. Capacidades ML combinables]
-      D1[Supervisado y no supervisado]
-      D2[Semi y autosupervisado]
-      D3[Redes, transferencia y refuerzo]
-      D4[Estadística, optimización y ensambles]
+    subgraph D[4. Composable ML capabilities]
+      D1[Supervised and unsupervised learning]
+      D2[Semi-supervised and self-supervised learning]
+      D3[Networks, transfer and reinforcement learning]
+      D4[Statistics, optimization and ensembles]
     end
     D --> E
-    subgraph E[5. Ciclo experimental]
-      E1[Protocolo y baseline] --> E2[Ejecución y registro]
-      E2 --> E3[Comparación y análisis de errores]
-      E3 -->|Nueva hipótesis compatible| E1
+    subgraph E[5. Experiment loop]
+      E1[Protocol and baseline] --> E2[Execution and tracking]
+      E2 --> E3[Comparison and error analysis]
+      E3 -->|New compatible hypothesis| E1
     end
     E --> F
-    subgraph F[6. Validación y gobierno]
-      F1[Revisión científica y de negocio] --> F2[Controles y aprobación]
+    subgraph F[6. Validation and governance]
+      F1[Scientific and business review] --> F2[Gates and approval]
     end
-    F -->|Cambia la pregunta| B
-    F -->|Candidato aprobado| G
-    subgraph G[7. Ciclo operativo]
-      G1[Empaquetado y despliegue] --> G2[Monitoreo y recuperación]
-      G2 --> G3[Retiro]
+    F -->|Question changes| B
+    F -->|Candidate approved| G
+    subgraph G[7. Operations cycle]
+      G1[Packaging and deployment] --> G2[Monitoring and recovery]
+      G2 --> G3[Retirement]
     end
-    G2 -->|Investigar degradación| B
+    G2 -->|Investigate degradation| B
 ```
 
-### Qué se conserva al cruzar cada capa
+### What crosses each boundary
 
-| Transición | Evidencia entregada | Qué puede impedir avanzar |
+| Transition | Evidence passed on | Potential blocker |
 |---|---|---|
-| Especificación → diseño | Decisión, plazo, obligaciones y permisos | Se desconoce quién actuará o cuándo |
-| Diseño → orquestación | [Diagnóstico y alternativas](vision.md), hipótesis y condiciones | Datos incompatibles con la decisión |
-| Orquestación → capacidades | [Grafo versionado](workflows.md), contratos, cuotas y [roles](catalog.md) | Dependencia ausente, acceso denegado o presupuesto insuficiente |
-| Capacidades → experimentación | Candidatos, transformaciones y protocolo reproducible | Acceso indebido a etiquetas o folds incompatibles |
-| Experimentación → revisión | [Resultados, descartes e incertidumbre](experimentation.md) | Resultados incomparables o ausencia de evidencia |
-| Revisión → operación | Versión, aprobación, destino y recuperación | La versión aprobada cambió |
-| Operación → diseño | Lotes, alertas, etiquetas tardías y cambios de contexto | Una alerta sin diagnóstico requiere investigación |
+| Specification → design | Decision, deadline, obligations and permissions | Unclear who will act or when |
+| Design → orchestration | [Assessment and alternatives](vision.md), hypotheses and conditions | Data incompatible with the decision |
+| Orchestration → capabilities | [Versioned graph](workflows.md), contracts, quotas and [roles](catalog.md) | Missing dependency, denied access or insufficient budget |
+| Capabilities → experimentation | Candidates, transformations and reproducible protocol | Improper label access or incompatible folds |
+| Experimentation → review | [Results, rejected options and uncertainty](experimentation.md) | Incomparable results or missing evidence |
+| Review → operations | Version, approval, destination and recovery | Approved version has changed |
+| Operations → design | Batches, alerts, late labels and context changes | An unexplained alert needs investigation |
 
-### Una solución vista desde tres decisiones independientes
+### Three independent decisions about one solution
 
-1. **Cómo abordar el problema.** Descubrir si conviene predecir, segmentar, aprender representaciones, optimizar una acción o conseguir más información.
-2. **Cómo ejecutarlo.** Seleccionar agentes, skills y un entorno local o remoto. El adaptador traduce las tareas al entorno y devuelve evidencia comparable.
-3. **Para quién se entrega.** El perfil de prueba técnica prioriza el enunciado y la sustentación. Investigación exige más detalle experimental. Producción añade operación, recuperación y responsables.
+1. **How to approach the problem.** Decide whether to predict, segment, learn representations, optimize an action or gather more information.
+2. **How to execute.** Choose agents, skills and a local or remote environment. The adapter translates tasks for that environment and returns comparable evidence.
+3. **Who receives the deliverables.** A technical assessment prioritizes the brief and oral defense. Research requires more experimental detail. Production adds operations, recovery and ownership.
 
-Ejemplo: una investigación local puede descubrir que un modelo ordinal basta. Una prueba técnica reutiliza el protocolo para generar un notebook y explicar la elección. Un despliegue en Databricks añade verificación de paridad, permisos y monitoreo. Cambiar de perfil obliga a revisar los requisitos afectados antes de reutilizar evidencia.
+For example, local research might show that an ordinal model suffices. A technical assessment can reuse the protocol to produce a notebook and explain the choice. Deploying on Databricks adds parity checks, permissions and monitoring. Review affected requirements after a profile change before reusing evidence.
 
-### Controles transversales
+### Cross-cutting controls
 
 ```mermaid
 flowchart LR
-    S[Constitución y spec activa] --> O[Orquestador]
-    O --> A[Agentes y skills]
-    A --> X[Ejecución aislada]
-    X --> R[Artefactos y métricas]
-    R --> Q[Validaciones independientes]
-    Q -->|GO| P[Siguiente fase]
-    Q -->|REVISAR| O
-    Q -->|NO-GO| H[Bloqueo y revisión humana]
-    O <--> M[Memoria de proyecto y ejecución]
+    S[Constitution and active spec] --> O[Orchestrator]
+    O --> A[Agents and skills]
+    A --> X[Isolated execution]
+    X --> R[Artifacts and metrics]
+    R --> Q[Independent checks]
+    Q -->|GO| P[Next phase]
+    Q -->|REVIEW| O
+    Q -->|NO-GO| H[Block and request human review]
+    O <--> M[Project and execution memory]
     R --> M
     M --> Q
 ```
 
-Las restricciones se aplican en el punto de ejecución. Por ejemplo, el investigador recibe una vista de desarrollo y el evaluador final obtiene acceso limitado al conjunto reservado. El registro de exposición sobrevive a cambios de sesión y subdivisiones del dataset.
+Enforce restrictions at execution time. For example, the researcher receives a development view and the final evaluator receives limited access to the holdout set. Exposure history survives session changes and dataset subdivisions.
 
-## Separación de responsabilidades
+## Separation of responsibilities
 
-- **Spec Kit ML** usa un preset para constitución y plantillas, una extensión para comandos y workflows para procesos compartidos. Evaluar distribución como bundle. Referencias de diseño [Spec Kit](https://github.github.com/spec-kit/index.html), [presets](https://github.com/github/spec-kit/blob/main/docs/presets/overview.md) y [discusión de ML](https://github.com/github/spec-kit/issues/528).
-- **Biblioteca de skills** contiene procedimientos verificables e independientes del cliente de IA. Estudiar [RD-Agent](https://github.com/microsoft/RD-Agent) para experimentación y [OpenRSI](https://github.com/FrontisAI/OpenRSI) para evaluación.
-- **Motor** controla sesiones, autorizaciones, datos, ejecución y pruebas. Un orquestador de producción como Airflow puede ejecutar ingesta, validación dbt, scoring, llegada de etiquetas, monitoreo y reentrenamiento. La selección de hipótesis y revisión pertenecen al harness.
+- **Spec Kit ML** uses a preset for the constitution and templates, an extension for commands and workflows for shared processes. Consider distribution as a bundle. Design references include [Spec Kit](https://github.github.com/spec-kit/index.html), [presets](https://github.com/github/spec-kit/blob/main/docs/presets/overview.md) and the [ML discussion](https://github.com/github/spec-kit/issues/528).
+- **The skill library** contains verifiable procedures independent of the AI client. Study [RD-Agent](https://github.com/microsoft/RD-Agent) for experimentation and [OpenRSI](https://github.com/FrontisAI/OpenRSI) for evaluation.
+- **The engine** controls sessions, authorization, data, execution and tests. A production orchestrator such as Airflow can run ingestion, dbt validation, scoring, label intake, monitoring and retraining. The harness handles hypothesis selection and review.
 
-## Ciclo de vida
+## Lifecycle
 
 ```mermaid
 flowchart TD
-  A[Objetivo y restricciones] --> B[Datos y contratos]
-  B --> C[Propuestas y diseño experimental]
+  A[Objective and constraints] --> B[Data and contracts]
+  B --> C[Proposals and experimental design]
   C --> D[Baseline]
-  D --> E[Ramas de experimentación]
-  E --> F[Evaluación y análisis de errores]
-  F -->|Nueva hipótesis| C
-  F --> G[Revisión independiente]
-  G --> H[Empaquetado y aprobación]
-  H --> I[Despliegue y monitoreo]
-  I -->|Degradación confirmada| C
-  I --> J[Retiro]
+  D --> E[Experiment branches]
+  E --> F[Evaluation and error analysis]
+  F -->|New hypothesis| C
+  F --> G[Independent review]
+  G --> H[Packaging and approval]
+  H --> I[Deployment and monitoring]
+  I -->|Confirmed degradation| C
+  I --> J[Retirement]
 ```
 
-Cada nodo declara dependencias, entradas, salidas, identidad de ejecución, permisos, límites, política de reintento y gates. Ejecutar ramas independientes dentro de la cuota global. Invalidar descendientes cuando cambien datos, código o protocolo. Reanudar desde evidencia vigente sin repetir efectos externos.
+Each node declares dependencies, inputs, outputs, execution identity, permissions, limits, retry policy and gates. Run independent branches within the global quota. Invalidate descendants when data, code or protocol changes. Resume from valid evidence without repeating external effects.
 
-## Contratos y memoria
+## Contracts and memory
 
-| Objeto | Campos mínimos | Soporte candidato |
+| Object | Minimum fields | Candidate storage |
 |---|---|---|
-| Proyecto | Perfil, restricciones, spec activa, revisión | YAML y Markdown |
-| Dataset | Versión, hash, origen, esquema, roles, exposición, split_id | Catálogo local, Parquet, DuckDB, DVC opcional |
-| Experimento | ID, padre, hipótesis, cambio, datos, folds, código, entorno, parámetros efectivos, semilla, presupuesto, métricas, artefactos, fallo | MLflow y manifiesto local |
-| Dictamen | gate_id, versión, estado, evidencias, hallazgos, severidad, acción, revisor | JSON validado |
-| Decisión | Alternativas, justificación, supuestos, consecuencias | Markdown versionado |
-| Sesión | Proyecto, fase, dependencias, intentos, consumo, bloqueos, próximo paso | SQLite |
-| Promoción | Identidad y hash del candidato, versión registrada, destino, aprobador, vigencia y versión anterior | Registro y bitácora |
+| Project | Profile, constraints, active spec, revision | YAML and Markdown |
+| Dataset | Version, hash, origin, schema, roles, exposure, split_id | Local catalog, Parquet, DuckDB, optional DVC |
+| Experiment | ID, parent, hypothesis, change, data, folds, code, environment, effective parameters, seed, budget, metrics, artifacts, failure | MLflow and local manifest |
+| Verdict | gate_id, version, status, evidence, findings, severity, action, reviewer | Validated JSON |
+| Decision | Alternatives, rationale, assumptions, consequences | Versioned Markdown |
+| Session | Project, phase, dependencies, attempts, usage, blockers, next step | SQLite |
+| Promotion | Candidate identity and hash, registered version, destination, approver, validity and previous version | Registry and audit log |
 
-En el proyecto consumidor, cada spec puede producir spec.md, business-case.md, data-contract.yaml, data-assessment.md, experiment-design.yaml, evaluation-policy.yaml, risk-assessment.md, plan.md, tasks.md, experiments/, decisions/, checklists/, model-card.md y monitoring-plan.yaml. Versionar referencias a datos privados sin incorporarlos al repositorio.
+In a downstream project, each spec may produce spec.md, business-case.md, data-contract.yaml, data-assessment.md, experiment-design.yaml, evaluation-policy.yaml, risk-assessment.md, plan.md, tasks.md, experiments/, decisions/, checklists/, model-card.md and monitoring-plan.yaml. Version references to private data while keeping the data outside the repository.
 
-## Motor experimental
+## Experiment engine
 
-Ejemplo hipotético EXP-007, hijo de EXP-004. Añadir solo variables geográficas sobre dataset v1.2 y split-001. Máximo 20 intentos o 30 minutos. Aceptar si kappa cuadrático aumenta al menos 0,01 sin subir el costo de negocio. Evaluar en validación cruzada, sin acceso al test. Registrar también fallos. Detener ante objetivo alcanzado, presupuesto agotado, falta de mejora según protocolo o bloqueo.
+Consider a hypothetical EXP-007, a child of EXP-004. Add only geographic features on dataset v1.2 and split-001. Allow up to 20 attempts or 30 minutes. Accept an increase of at least 0.01 in quadratic weighted kappa with no increase in business cost. Evaluate by cross-validation without test access. Record failures too. Stop on reaching the target, exhausting the budget, failing to improve under the protocol or encountering a blocker.
 
-## Interfaz y tecnología
+## Interface and technology
 
-Evaluar Python, uv, Typer, Pydantic, SQLite, Pandera, scikit-learn, Optuna, MLflow, Docker, pytest, Ruff y GitHub Actions. Dependencias de entrenamiento, aceleradores y orquestación por grupos opcionales. Adaptadores de nube según proyecto.
+Evaluate Python, uv, Typer, Pydantic, SQLite, Pandera, scikit-learn, Optuna, MLflow, Docker, pytest, Ruff and GitHub Actions. Group training, accelerator and orchestration dependencies into optional extras. Choose cloud adapters per project.
 
-Los comandos propuestos de specml y sus equivalentes /ml.* cubren init, discover, frame, assess, profile, contract, reason, propose, specify, plan, design, baseline, experiment, compare, evaluate, audit, review, package, promote, deploy, monitor, retrain, report, deliver, resume y run. run respeta los mismos controles de cada paso.
+Proposed `specml` commands and their `/ml.*` equivalents cover init, discover, frame, assess, profile, contract, reason, propose, specify, plan, design, baseline, experiment, compare, evaluate, audit, review, package, promote, deploy, monitor, retrain, report, deliver, resume and run. The run command applies the same controls as each individual step.
 
-L0 recomienda. L1 produce especificaciones y código. L2 ejecuta pruebas locales. L3 itera dentro del presupuesto. L4 opera destinos autorizados con aprobaciones. El motor comprueba permisos y aislamiento antes de ejecutar herramientas.
+L0 recommends. L1 produces specifications and code. L2 runs local tests. L3 iterates within budget. L4 operates approved destinations with authorization. The engine checks permissions and isolation before running tools.
 
-## Adaptadores de ejecución
+## Execution adapters
 
-El motor conserva decisiones, permisos y presupuesto. El adaptador resuelve datos, prepara tareas y devuelve evidencia. El [adaptador de Databricks](../specs/024-databricks/spec.md) usará Lakeflow Jobs, MLflow y Unity Catalog. Cada tarea tendrá un único orquestador operativo para evitar ejecuciones duplicadas entre Airflow y Databricks.
+The engine retains control of decisions, permissions and budget. The adapter resolves data, prepares tasks and returns evidence. The [Databricks adapter](../specs/024-databricks/spec.md) would use Lakeflow Jobs, MLflow and Unity Catalog. Assign one operational orchestrator per task to avoid duplicate executions across Airflow and Databricks.

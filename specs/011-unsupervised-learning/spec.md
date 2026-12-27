@@ -1,13 +1,17 @@
-# 011 · No supervisado
+# 011 · Unsupervised learning
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Cubrir clustering, anomalías y reducción de dimensión.
+Cover clustering, anomaly detection, and dimensionality reduction.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Un dataset sin etiqueta genera un análisis de estabilidad y utilidad con evidencia de sensibilidad.
+For an unlabeled dataset, assess stability and usefulness and provide evidence of sensitivity to changes.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
+
+**MVP · unsupervised-pipeline** — [ml-unsupervised-learning](../../agents/roles.json) · [Skill](../../skills/unsupervised-pipeline/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)
+
+**MVP · cluster-stability** — [ml-unsupervised-learning](../../agents/roles.json) · [Skill](../../skills/cluster-stability/SKILL.md) · [Execution map](../../docs/workflows.md#trace-a-task)

@@ -1,13 +1,13 @@
-# 005 · Agentes
+# 005 · Agents
 
-Estado inicial · Propuesta
+Initial status · Proposed
 
-## Alcance
+## Scope
 
-Declarar responsabilidades, permisos, delegación y traspaso de contexto.
+Define responsibilities, permissions, delegation, and context handoff.
 
-## Criterio de aceptación inicial
+## Initial acceptance criterion
 
-Otro cliente retoma una tarea sin la conversación original y distingue autor de revisor.
+Another client resumes a task without the original conversation and distinguishes the author from the reviewer.
 
-[Hoja de ruta](../README.md) · [Controles](../../docs/evaluation.md)
+[Roadmap](../README.md) · [Quality gates](../../docs/evaluation.md)
