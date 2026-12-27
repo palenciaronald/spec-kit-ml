@@ -6,6 +6,10 @@ Spec Kit ML extends GitHub Spec Kit with workflows for designing, running and re
 
 **Pre-alpha · Local prototype.** The first iteration focuses on synthetic fraud detection with partial labels and segmentation without labels. The broader design spans supervised, unsupervised, semi-supervised and self-supervised learning, deep learning and hybrid solutions. Each capability requires independent verification.
 
+## Build a data product with native Spec Kit commands
+
+Follow the [data product lifecycle](docs/data-product.md) for constitution, business case, clarification, planning, tasks, checklist, analysis, implementation and post-run audit. Try the bounded synthetic model loop independently with `uv run --locked specml iterate --output .runs/iteration`.
+
 ## MVP at a glance
 
 The [execution map](docs/workflows.md#trace-a-task) links 17 stages to the
